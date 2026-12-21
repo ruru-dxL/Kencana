@@ -1911,6 +1911,100 @@ main.wrap{padding-bottom:calc(146px + env(safe-area-inset-bottom,0px))}
 main.wrap{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
 #orbitOpenBtn.kh-nav-center{transform:translateY(-13px)}
 #orbitOpenBtn.kh-nav-center:active{transform:translateY(-13px) scale(.94)}
+
+/* ===== Fix HP Ray: teks utuh di dalam kartu, navigasi menyatu ===== */
+.kh-stack{gap:clamp(13px,2vh,18px);margin-top:14px}
+.kh-top{margin:0 18px;min-height:clamp(176px,23vh,196px)}
+.kh-top .kh-in{padding:20px 36px 26px}
+.kh-saldo{font-size:clamp(42px,12vw,56px)}
+.kh-clock b{font-size:clamp(31px,8.8vw,42px)}
+.kh-date{font-size:11.5px;gap:5px}
+.kh-slide{min-height:clamp(154px,20.5vh,176px)}
+.kh-slide .kh-in{padding:22px 32px 34px}
+.kh-slide .kh-ico{width:31px;height:31px}
+.kh-slide h3{font-size:15px}
+.kh-slide p{font-size:14px}
+.kh-duo{padding:0 18px;gap:16px}
+.kh-mini{min-height:clamp(102px,13.5vh,116px)}
+.kh-mini .kh-in{padding:15px 18px}
+.kh-bottom{padding:0 18px;gap:14px}
+.kh-wide{min-height:clamp(84px,11vh,96px)}
+.kh-wide .kh-in{padding:14px 14px 22px;align-items:center;gap:7px}
+.kh-wide .kh-ico{width:30px;height:30px;border-radius:9px}
+.kh-wide h3{font-size:13px}
+.kh-wide p{font-size:10.5px}
+.kh-bottom .kh-wide:first-child .kh-in{padding-right:34px}
+.kh-bottom .kh-wide:last-child .kh-in{padding-left:34px}
+.kh-wide .kh-chev{margin-left:6px}
+main.wrap{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+/* Navigasi: bar busur, lingkaran duduk di dalam bar */
+.bottom-nav{height:calc(108px + env(safe-area-inset-bottom,0px))}
+.kh-nav-row{bottom:calc(env(safe-area-inset-bottom,0px) + 13px);align-items:center;padding:0 18px}
+.kh-nav-btn{width:46px;height:46px;background:#fff;border:1px solid #e4e8ee;box-shadow:0 3px 8px rgba(30,36,46,.10)}
+.kh-nav-btn svg{width:21px;height:21px}
+.kh-nav-btn.on{background:#23282f;border-color:#23282f}
+.kh-nav-btn.on svg{stroke:#fff}
+#orbitOpenBtn.kh-nav-center{width:80px;height:80px;transform:translateY(-15px);background:#fff;
+  border:1px solid #e4e8ee;box-shadow:0 6px 16px rgba(30,36,46,.16),inset 0 0 0 5px #fff,inset 0 0 0 6.5px #e3e7ed}
+#orbitOpenBtn.kh-nav-center:active{transform:translateY(-15px) scale(.94)}
+#orbitOpenBtn.kh-nav-center svg{width:33px;height:33px}
+@media(max-width:380px){
+  .kh-top{margin:0 14px}
+  .kh-top .kh-in{padding:20px 34px 26px}
+  .kh-slide .kh-in{padding:22px 34px 36px}
+  .kh-duo,.kh-bottom{padding:0 14px;gap:12px}
+  .kh-nav-row{padding:0 12px}
+  .kh-nav-btn{width:44px;height:44px}
+  #orbitOpenBtn.kh-nav-center{width:76px;height:76px}
+}
+
+/* ===== Beranda memenuhi layar: tidak ada ruang kosong besar ===== */
+.kca-home{min-height:calc(100dvh - 104px);display:flex;flex-direction:column;padding-bottom:12px;box-sizing:border-box}
+.kh-stack{flex:1 1 auto;min-height:0}
+.kh-top{flex:1.18 1 0;min-height:168px}
+.kh-carousel{flex:1.02 1 0;align-items:stretch;padding-bottom:4px}
+.kh-slide,.kh-peek{height:auto;min-height:148px}
+.kh-duo{flex:.74 1 0;align-items:stretch}
+.kh-mini{height:100%;min-height:100px}
+.kh-bottom{flex:.64 1 0}
+.kh-wide{height:100%;min-height:82px}
+.kh-slide .kh-in{padding:22px 28px 34px}
+.kh-slide h3{font-size:14.5px}
+.kh-wide .kh-in{position:relative;padding:14px 12px 22px;gap:6px}
+.kh-wide .kh-ico{width:27px;height:27px}
+.kh-wide h3{font-size:11px;white-space:nowrap}
+.kh-wide p{font-size:9.5px;white-space:normal;line-height:1.3}
+.kh-bottom .kh-wide:first-child .kh-in{padding-right:36px}
+.kh-bottom .kh-wide:last-child .kh-in{padding-left:32px;padding-right:22px}
+.kh-wide .kh-chev{position:absolute;top:42%;margin:0}
+.kh-bottom .kh-wide:first-child .kh-chev{right:22px}
+.kh-bottom .kh-wide:last-child .kh-chev{right:12px}
+
+/* ===== Navigasi dibuat ulang dari nol persis acuan ===== */
+.bottom-nav{height:calc(98px + env(safe-area-inset-bottom,0px))}
+.kh-nav-shape{filter:drop-shadow(0 -5px 14px rgba(10,12,16,.25))}
+.kh-nav-row{bottom:calc(env(safe-area-inset-bottom,0px) + 10px);align-items:center;padding:0 16px}
+.kh-nav-btn{width:45px;height:45px;background:#fff;border:1px solid #e7eaef;box-shadow:0 2px 6px rgba(30,36,46,.08)}
+.kh-nav-btn.on{background:#23282f;border-color:#23282f}
+.kh-nav-btn.on svg{stroke:#fff}
+#orbitOpenBtn.kh-nav-center{width:78px;height:78px;transform:translateY(-17px);background:#fff;
+  border:1px solid #e7eaef;box-shadow:0 4px 12px rgba(30,36,46,.14),inset 0 0 0 5px #fff,inset 0 0 0 6.5px #e6e9ee}
+#orbitOpenBtn.kh-nav-center:active{transform:translateY(-17px) scale(.94)}
+main.wrap{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.kca-home{min-height:calc(100dvh - 96px)}
+@media(max-width:380px){.kh-nav-row{padding:0 12px}.kh-nav-btn{width:43px;height:43px}#orbitOpenBtn.kh-nav-center{width:74px;height:74px}}
+
+/* nav proporsi acuan: lingkaran kecil di dalam bar tinggi */
+.bottom-nav{height:calc(112px + env(safe-area-inset-bottom,0px))}
+.kh-nav-row{bottom:calc(env(safe-area-inset-bottom,0px) + 16px);padding:0 22px}
+.kh-nav-btn{width:41px;height:41px}
+.kh-nav-btn svg{width:19px;height:19px}
+#orbitOpenBtn.kh-nav-center{width:72px;height:72px;transform:translateY(-21px)}
+#orbitOpenBtn.kh-nav-center:active{transform:translateY(-21px) scale(.94)}
+#orbitOpenBtn.kh-nav-center svg{width:30px;height:30px}
+main.wrap{padding-bottom:calc(116px + env(safe-area-inset-bottom,0px))}
+.kca-home{min-height:calc(100dvh - 108px)}
+@media(max-width:380px){.kh-nav-row{padding:0 16px}.kh-nav-btn{width:40px;height:40px}#orbitOpenBtn.kh-nav-center{width:70px;height:70px}}
 </style>
 </head>
 <body>
@@ -2686,9 +2780,9 @@ main.wrap{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
 
   <nav class="bottom-nav" aria-label="Navigasi utama">
     <div class="bottom-nav-inner">
-      <svg class="kh-nav-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 54 Q15 40 33 41 Q43 42 46 28 Q48.5 17 50 17 Q51.5 17 54 28 Q57 42 67 41 Q85 40 100 54 L100 100 L0 100 Z"/></svg>
+      <svg class="kh-nav-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 34 C13 25 27 23.5 37 20 C44 17.5 46.5 4 50 4 C53.5 4 56 17.5 63 20 C73 23.5 87 25 100 34 L100 100 L0 100 Z"/></svg>
       <div class="kh-nav-row">
-      <button type="button" class="kh-nav-btn" data-open-page="beranda" aria-label="Beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9.5h12V10"/></svg></button><button type="button" class="kh-nav-btn" data-open-page="kas" aria-label="Uang Kas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16.5 15h.01"/></svg></button><button type="button" class="kh-nav-btn" data-open-page="anggota" aria-label="Anggota"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19.5c.7-3 2.8-4.5 5.5-4.5s4.8 1.5 5.5 4.5"/><circle cx="17" cy="10" r="2.6"/><path d="M16.5 15.2c2 .3 3.4 1.7 4 4.3"/></svg></button>
+      <button type="button" class="kh-nav-btn on" data-open-page="beranda" aria-label="Beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9.5h12V10"/></svg></button><button type="button" class="kh-nav-btn" data-open-page="kas" aria-label="Uang Kas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16.5 15h.01"/></svg></button><button type="button" class="kh-nav-btn" data-open-page="anggota" aria-label="Anggota"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19.5c.7-3 2.8-4.5 5.5-4.5s4.8 1.5 5.5 4.5"/><circle cx="17" cy="10" r="2.6"/><path d="M16.5 15.2c2 .3 3.4 1.7 4 4.3"/></svg></button>
       <button type="button" class="kh-nav-btn kh-nav-center" id="orbitOpenBtn" aria-label="Fitur Kelas, segera hadir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></button>
       <button type="button" class="kh-nav-btn" data-open-page="statistik" aria-label="Statistik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M10 20V6M15 20v-10M20 20v-4"/></svg></button><button type="button" class="kh-nav-btn" data-open-page="kalender" aria-label="Kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button type="button" class="kh-nav-btn" data-open-page="pengaturan" aria-label="Pengaturan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/><circle cx="12" cy="12" r="7.2" stroke-dasharray="3.4 2.2"/></svg></button>
       <button type="button" id="navCurrentBtn" aria-hidden="true" tabindex="-1">Beranda</button>
