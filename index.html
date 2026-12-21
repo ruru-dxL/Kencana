@@ -2166,6 +2166,45 @@ main.wrap{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
 
 .kh-slide .kh-in{padding:18px 18px 26px}
 .kh-slide p{font-size:13px;margin-top:8px;line-height:1.4}
+
+/* ===== Kartu atas diperkecil: ringkas, tidak kosong di tengah (permintaan Ray) ===== */
+.kh-stack{gap:clamp(11px,1.8vh,15px);margin-top:10px}
+.kh-top{flex:1.30 1 0;min-height:204px}
+.kh-carousel{flex:.86 1 0}
+.kh-duo{flex:.67 1 0}
+.kh-bottom{flex:.56 1 0}
+.kh-slide{min-height:132px}
+.kh-mini{min-height:98px}
+.kh-wide{min-height:84px}
+.kh-top .kh-in{padding:12px 30px 15px 28px;gap:1px}
+.kh-top .kh-ico{width:32px;height:32px;border-radius:10px}
+.kh-top .kh-ico svg{width:18px;height:18px}
+.kh-label{font-size:15px}
+.kh-eye{width:40px;height:40px;min-width:40px;min-height:40px;margin:-4px 0}
+.kh-saldo{font-size:clamp(33px,9.5vw,42px);line-height:1.05;margin-top:0}
+.kh-top-foot{margin-top:6px;align-items:flex-end;gap:8px}
+.kh-cal-wrap{gap:4px}
+.kh-cal-title{font-size:10px}
+.kh-cal-title svg{width:12px;height:12px}
+.kh-cal{padding:7px 9px 8px;gap:2px}
+.kh-cal-row{gap:2px}
+.kh-cal .dow b,.kh-cal .mon b{width:14px;height:9.5px;font-size:5.5px}
+.kh-cal .dom b{width:14px;height:10.5px;font-size:6.5px}
+.kh-led{margin-bottom:14px}
+.kh-led-panel{gap:3px;padding:8px 9px;border-radius:12px}
+.kh-digit{width:15px;height:28px}
+.kh-digit .sg{top:12.3px}
+.kh-digit .sf,.kh-digit .sb{height:11.5px}
+.kh-digit .se,.kh-digit .sc{height:11.5px}
+.kh-colon{height:28px}
+.kh-colon i:first-child{top:7px}.kh-colon i:last-child{bottom:7px}
+.kh-led-wib{align-self:flex-end;margin-left:2px;padding-bottom:1px;font-size:8.5px;font-weight:800;
+  letter-spacing:.06em;color:rgba(255,255,255,.72);line-height:1}
+@media(max-width:380px){
+  .kh-top .kh-in{padding:13px 27px 16px 25px}
+  .kh-cal .dow b,.kh-cal .mon b,.kh-cal .dom b{width:13.5px}
+  .kh-digit{width:14px}
+}
 </style>
 </head>
 <body>
@@ -2284,7 +2323,7 @@ main.wrap{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
               <div class="kh-saldo" id="kcaTopSaldo">—</div>
               <div class="kh-top-foot">
                 <span class="kh-date kh-cal-wrap"><span class="kh-cal-title"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="kcaTopDate">—</span></span><span class="kh-cal" id="kcaMiniCal" aria-hidden="true"></span></span>
-                <span class="kh-clock kh-led" id="kcaTopClock" role="timer" aria-label="Jam"><span class="kh-led-panel" aria-hidden="true"><span class="kh-digit"><i class="sa"></i><i class="sb"></i><i class="sc"></i><i class="sd"></i><i class="se"></i><i class="sf"></i><i class="sg"></i></span><span class="kh-digit"><i class="sa"></i><i class="sb"></i><i class="sc"></i><i class="sd"></i><i class="se"></i><i class="sf"></i><i class="sg"></i></span><span class="kh-colon" id="kcaLedColon"><i></i><i></i></span><span class="kh-digit"><i class="sa"></i><i class="sb"></i><i class="sc"></i><i class="sd"></i><i class="se"></i><i class="sf"></i><i class="sg"></i></span><span class="kh-digit"><i class="sa"></i><i class="sb"></i><i class="sc"></i><i class="sd"></i><i class="se"></i><i class="sf"></i><i class="sg"></i></span></span><small>WIB</small></span>
+                <span class="kh-clock kh-led" id="kcaTopClock" role="timer" aria-label="Jam"><span class="kh-led-panel" aria-hidden="true"><span class="kh-digit"><i class="sa"></i><i class="sb"></i><i class="sc"></i><i class="sd"></i><i class="se"></i><i class="sf"></i><i class="sg"></i></span><span class="kh-digit"><i class="sa"></i><i class="sb"></i><i class="sc"></i><i class="sd"></i><i class="se"></i><i class="sf"></i><i class="sg"></i></span><span class="kh-colon" id="kcaLedColon"><i></i><i></i></span><span class="kh-digit"><i class="sa"></i><i class="sb"></i><i class="sc"></i><i class="sd"></i><i class="se"></i><i class="sf"></i><i class="sg"></i></span><span class="kh-digit"><i class="sa"></i><i class="sb"></i><i class="sc"></i><i class="sd"></i><i class="se"></i><i class="sf"></i><i class="sg"></i></span><span class="kh-led-wib">WIB</span></span></span>
               </div>
             </div>
           </div>
