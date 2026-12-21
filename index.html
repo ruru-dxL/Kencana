@@ -2205,6 +2205,34 @@ main.wrap{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
   .kh-cal .dow b,.kh-cal .mon b,.kh-cal .dom b{width:13.5px}
   .kh-digit{width:14px}
 }
+
+/* ===== Kartu atas PAS isi, tidak melar (permintaan Ray) ===== */
+/* Kartu atas tingginya fit-content: saldo+mata, tanggal, kalender+jam rapat.
+   Sisa tinggi layar dibagi ke carousel, duo, dan bottom. */
+.kh-top{flex:0 0 auto;height:auto;min-height:0}
+.kh-top .kh-in{height:auto;padding:10px 28px 12px 26px;gap:0}
+.kh-top .kh-ico{width:28px;height:28px;border-radius:9px}
+.kh-top .kh-ico svg{width:16px;height:16px}
+.kh-label{font-size:14px}
+.kh-eye{width:38px;height:38px;min-width:38px;min-height:38px}
+.kh-saldo{font-size:clamp(29px,8.4vw,36px)}
+.kh-top-foot{margin-top:5px}
+.kh-cal{padding:6px 8px 7px}
+.kh-cal .dow b,.kh-cal .mon b{width:12.5px;height:9px;font-size:5px}
+.kh-cal .dom b{width:12.5px;height:10px;font-size:6px}
+.kh-led-panel{padding:6px 8px}
+.kh-digit{width:12.5px;height:24px}
+.kh-digit .sg{top:10.3px}
+.kh-digit .sf,.kh-digit .sb,.kh-digit .se,.kh-digit .sc{height:10px}
+.kh-colon{height:24px}
+.kh-led{margin-bottom:0}
+.kh-carousel{flex:1.18 1 0;min-height:148px}
+.kh-duo{flex:.88 1 0;min-height:104px}
+.kh-bottom{flex:.72 1 0;min-height:88px}
+.kh-mini,.kh-wide{height:100%}
+@media(max-width:380px){
+  .kh-top .kh-in{padding:12px 27px 14px 25px}
+}
 </style>
 </head>
 <body>
