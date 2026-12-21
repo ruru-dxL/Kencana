@@ -1701,6 +1701,133 @@ html.assistant-open .assistant-fab{display:none!important}
   .pdf-summary b{display:block;font-size:15px}.pdf-thumb{width:72px;height:72px;object-fit:cover;border-radius:8px}
   .pdf-report tr{break-inside:avoid}.pdf-note{color:#52657d}
 }
+
+/* ===== Beranda persis gambar Ray (KENCANA 10.2) ===== */
+body[data-page="beranda"]{background:linear-gradient(168deg,#565c64,#3c4148 45%,#2b2f35)}
+body[data-page="beranda"] .topbar,body[data-page="beranda"] .assistant-fab{display:none!important}
+body[data-page="beranda"] main.wrap{padding-top:0}
+.kca-home{margin:0 calc(clamp(14px,4vw,28px) * -1);padding:calc(env(safe-area-inset-top,0px) + 14px) 0 6px;color:#fff;
+  background:radial-gradient(520px 340px at 85% -6%,rgba(255,255,255,.14),transparent 65%),linear-gradient(168deg,#565c64,#3c4148 45%,#2b2f35)}
+.kh-head{display:flex;align-items:center;gap:10px;padding:2px 18px 0}
+.kh-logo{flex:none;width:46px;height:46px}
+.kh-title{font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;font-size:clamp(25px,7vw,34px);
+  font-weight:700;letter-spacing:.06em;line-height:1;transform:rotate(-1.2deg);white-space:nowrap}
+.kh-stack{display:flex;flex-direction:column;gap:clamp(16px,3.4vh,30px);margin-top:clamp(14px,2.6vh,24px)}
+.kh-card{position:relative;color:#23282f;filter:drop-shadow(0 14px 22px rgba(10,12,16,.38))}
+.kh-shape{position:absolute;inset:0;width:100%;height:100%}
+.kh-in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
+.kh-ico{flex:none;width:38px;height:38px;border-radius:12px;background:#eef0f3;display:grid;place-items:center}
+.kh-ico svg{width:21px;height:21px;stroke:#3a4452;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kh-top{margin:0 16px;height:clamp(178px,25vh,216px)}
+.kh-top .kh-in{padding:20px 26px 24px}
+.kh-row{display:flex;align-items:center;gap:11px}
+.kh-label{font-size:16.5px;font-weight:650;color:#333a44}
+.kh-saldo{font-size:clamp(46px,13vw,62px);font-weight:850;letter-spacing:-.035em;line-height:1.04;margin-top:2px;overflow-wrap:anywhere}
+.kh-top-foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.kh-date{display:flex;align-items:center;gap:7px;font-size:clamp(13px,3.8vw,15.5px);font-weight:600;color:#333a44;white-space:nowrap}
+.kh-date svg{width:17px;height:17px;stroke:#6b7280;fill:none;stroke-width:1.8;stroke-linecap:round}
+.kh-clock{text-align:right;line-height:.95}
+.kh-clock b{font-size:clamp(36px,10.5vw,48px);font-weight:850;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kh-clock small{display:block;font-size:13px;font-weight:650;color:#8a929e;margin-top:3px}
+.kh-carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 14% 8px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.kh-carousel::-webkit-scrollbar{display:none}
+.kh-slide{flex:0 0 100%;scroll-snap-align:center;height:clamp(158px,22vh,190px);border:none;background:none;
+  padding:0;text-align:left;font:inherit;cursor:pointer}
+.kh-slide .kh-in{padding:22px 26px 30px}
+.kh-slide h3{font-size:clamp(19px,5.4vw,23px);font-weight:800;color:#23282f}
+.kh-dots{margin-left:auto;display:flex;gap:6px;align-items:center}
+.kh-dots i{width:7px;height:7px;border-radius:99px;background:#c9ced6}
+.kh-dots i.on{width:20px;background:#3a4452}
+.kh-slide p{margin-top:12px;font-size:15.5px;font-weight:550;color:#6b7280;line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.kh-duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,5vw,34px);padding:0 18px}
+.kh-mini{height:clamp(104px,14.5vh,124px);border:none;background:none;padding:0;text-align:left;font:inherit;cursor:pointer}
+.kh-mini .kh-in{padding:16px 18px}
+.kh-mini h3{font-size:clamp(15px,4.3vw,18px);font-weight:750;line-height:1.18;color:#23282f}
+.kh-mini .kh-big{margin-top:auto;font-size:15px;color:#6b7280;font-weight:600}
+.kh-mini .kh-big b{font-size:27px;font-weight:850;color:#23282f;letter-spacing:-.02em}
+.kh-tilt-l{transform:rotate(-1.1deg)}.kh-tilt-r{transform:rotate(1.1deg)}
+.kh-bottom{padding-bottom:0}
+.kh-wide{height:clamp(88px,12vh,104px)}
+.kh-wide .kh-in{padding:15px 16px 26px;flex-direction:row;align-items:flex-start;gap:10px}
+.kh-wide h3{font-size:clamp(14.5px,4.1vw,17px);font-weight:750;color:#23282f;white-space:nowrap}
+.kh-wide p{font-size:12.5px;color:#8a929e;font-weight:550;margin-top:3px;white-space:nowrap}
+.kh-wide .kh-chev{margin-left:auto;font-size:20px;color:#8a929e;line-height:1.4}
+.kh-card:active{transform:scale(.985)}
+.kh-tilt-l:active{transform:rotate(-1.1deg) scale(.985)}
+.kh-tilt-r:active{transform:rotate(1.1deg) scale(.985)}
+/* Navigasi bawah persis gambar: putih melengkung, lingkaran tengah terangkat */
+.bottom-nav{height:calc(104px + env(safe-area-inset-bottom,0px));padding:0;pointer-events:none}
+.bottom-nav-inner{pointer-events:auto;position:relative;width:min(560px,100%);height:100%;margin:0 auto;
+  display:block;background:none;border:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0}
+.kh-nav-shape{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;
+  filter:drop-shadow(0 -8px 20px rgba(10,12,16,.30))}
+.kh-nav-row{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);
+  display:flex;align-items:flex-end;justify-content:space-evenly;padding:0 8px}
+.kh-nav-btn{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid #e3e6eb;background:#fff;
+  display:grid;place-items:center;box-shadow:0 5px 12px rgba(30,36,46,.14);padding:0}
+.kh-nav-btn svg{width:24px;height:24px;stroke:#3a4452;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kh-nav-btn.on{background:#23282f;border-color:#23282f}
+.kh-nav-btn.on svg{stroke:#fff}
+.kh-nav-btn:active{transform:scale(.93)}
+#orbitOpenBtn.kh-nav-center{width:82px;height:82px;transform:translateY(-16px);background:#fff;color:#3a4452;
+  border:1px solid #e3e6eb;box-shadow:0 10px 22px rgba(30,36,46,.20),inset 0 0 0 5px #fff,inset 0 0 0 6.5px #dfe3e9;
+  display:grid;place-items:center;animation:none}
+#orbitOpenBtn.kh-nav-center:active{transform:translateY(-16px) scale(.94)}
+#orbitOpenBtn.kh-nav-center svg{width:34px;height:34px;stroke:#3a4452;fill:none;stroke-width:1.9;stroke-linecap:round}
+#navCurrentBtn{display:none!important}
+@media(prefers-reduced-motion:reduce){.kh-card,.kh-nav-btn{transition:none}}
+
+
+/* ===== Rapikan Beranda + halaman mendatang ===== */
+.kh-title{font-style:italic;transform:rotate(-1.2deg) skewX(-5deg)}
+.kh-stack{gap:clamp(14px,2.7vh,24px)}
+.kh-top{height:clamp(172px,23.5vh,202px)}
+.kh-top .kh-in{padding:18px 30px 22px 28px}
+.kh-slide{height:clamp(150px,20.5vh,178px);display:block}
+.kh-mini{height:clamp(100px,13.5vh,116px);display:block}
+.kh-wide{height:clamp(84px,11vh,96px);display:block;background:none;border:none;padding:0;text-align:left;font:inherit;cursor:pointer;width:100%}
+.kh-in{width:100%}
+.kh-peek{flex:0 0 9%;height:clamp(150px,20.5vh,178px);scroll-snap-align:center}
+.kh-carousel{padding:2px 0 8px}
+.kh-nav-row{justify-content:space-between;padding:0 10px;max-width:560px;margin:0 auto}
+.kh-nav-btn{width:47px;height:47px}
+#orbitOpenBtn.kh-nav-center{width:76px;height:76px;border-radius:50%}
+.assistant-fab{display:none!important}
+body{background:linear-gradient(168deg,#565c64,#3c4148 45%,#2b2f35)}
+.topbar{display:none!important}
+main.wrap{padding-top:0}
+.page:not(#page-beranda)>*:not(.kh-soon){display:none!important}
+.kh-soon{margin:0 calc(clamp(14px,4vw,28px) * -1);padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 30px;color:#fff;min-height:calc(100dvh - 120px)}
+.kh-soon .kh-head{padding:2px 0 0}
+.kh-soon-card{position:relative;margin-top:clamp(28px,6vh,54px);height:clamp(240px,36vh,320px);color:#23282f;
+  filter:drop-shadow(0 14px 22px rgba(10,12,16,.38))}
+.kh-soon-card .kh-in{align-items:center;justify-content:center;text-align:center;padding:30px 28px;gap:10px}
+.kh-soon-card h2{font-size:clamp(30px,8.5vw,40px);font-weight:850;letter-spacing:-.02em}
+.kh-soon-card p{font-size:15.5px;font-weight:600;color:#6b7280;line-height:1.5;max-width:30ch}
+.kh-soon-name{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8a929e}
+
+
+.kh-slide{flex-basis:72%}
+.bottom-nav .kh-nav-btn{border-radius:50%;padding:0}
+.bottom-nav #orbitOpenBtn.kh-nav-center{border-radius:50%}
+.kh-duo>*{min-width:0}
+.kh-bottom{gap:12px;padding:0 14px}
+.kh-wide h3{font-size:15px}
+.kh-wide p{font-size:11.5px}
+.kh-clock b{font-size:clamp(32px,9.5vw,44px)}
+.kh-date{font-size:13.5px}
+
+
+.kh-carousel{align-items:center}
+.kh-peek{height:clamp(104px,14vh,124px)}
+.kh-wide .kh-in{padding:14px 12px 22px;gap:8px}
+.kh-wide .kh-ico{width:33px;height:33px;border-radius:10px}
+.kh-wide h3{font-size:13.8px}
+.kh-wide p{font-size:11px}
+.kh-wide .kh-chev{font-size:16px}
+
 </style>
 </head>
 <body>
@@ -1807,16 +1934,64 @@ html.assistant-open .assistant-fab{display:none!important}
   <main class="wrap" id="mainWrap">
     <!-- BERANDA -->
     <section class="page" id="page-beranda" aria-label="Beranda">
-      <div class="kca-top">
-        <div class="kca-top-head">
-          <div class="kca-top-logo" aria-hidden="true">K</div>
-          <div class="kca-top-title">KENCANA 10.2</div>
+      <div class="kca-home">
+        <div class="kh-head">
+          <svg class="kh-logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#fff" stroke-width="3"/><path d="M31 11 L17 37 M17 24 L30 12 M19.5 26.5 L32 37" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg>
+          <div class="kh-title">KENCANA 10.2</div>
         </div>
-        <div class="kca-top-card">
-          <div class="kca-top-label">Saldo kas</div>
-          <div class="kca-top-saldo" id="kcaTopSaldo">—</div>
-          <div class="kca-top-date" id="kcaTopDate">—</div>
-          <div class="kca-top-clock"><span id="kcaTopClock">--:--:--</span> <small>WIB</small></div>
+        <div class="kh-stack">
+          <div class="kh-card kh-top"><svg class="kh-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M7 1.5 Q50 -1.5 93 1.5 Q99 2.5 97.5 16 L92.5 87 Q91.5 97 81 95.5 Q50 89.5 19 95.5 Q8.5 97 7.5 87 L2.5 16 Q1 2.5 7 1.5 Z"/></svg>
+            <div class="kh-in">
+              <div class="kh-row"><span class="kh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16.5 15h.01"/></svg></span><span class="kh-label">Saldo Kas</span></div>
+              <div class="kh-saldo" id="kcaTopSaldo">—</div>
+              <div class="kh-top-foot">
+                <span class="kh-date"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="kcaTopDate">—</span></span>
+                <span class="kh-clock"><b id="kcaTopClock">--.--</b><small>WIB</small></span>
+              </div>
+            </div>
+          </div>
+          <div class="kh-carousel" id="khCarousel" aria-label="Pemberitahuan, jadwal, dan memori. Geser kiri atau kanan."><div class="kh-card kh-peek" aria-hidden="true"><svg class="kh-shape" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0.7" y="0.7" width="98.6" height="98.6" rx="16" fill="#fff"/></svg></div>
+            <button type="button" class="kh-card kh-slide" data-open-page="pemberitahuan"><svg class="kh-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M6 4 Q50 13 94 4 Q99.5 5 97.5 19 L90.5 76 Q88.5 87 77 90.5 L52.5 98.5 Q50 99.6 47.5 98.5 L23 90.5 Q11.5 87 9.5 76 L2.5 19 Q.5 5 6 4 Z"/></svg>
+              <span class="kh-in">
+                <span class="kh-row"><span class="kh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></span><h3>Pemberitahuan</h3><span class="kh-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></span>
+                <p id="khAnnText">Belum ada pemberitahuan</p>
+              </span>
+            </button>
+            <button type="button" class="kh-card kh-slide" data-open-page="jadwal"><svg class="kh-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M6 4 Q50 13 94 4 Q99.5 5 97.5 19 L90.5 76 Q88.5 87 77 90.5 L52.5 98.5 Q50 99.6 47.5 98.5 L23 90.5 Q11.5 87 9.5 76 L2.5 19 Q.5 5 6 4 Z"/></svg>
+              <span class="kh-in">
+                <span class="kh-row"><span class="kh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><h3>Jadwal Hari Ini</h3><span class="kh-dots" aria-hidden="true"><i></i><i class="on"></i><i></i></span></span>
+                <p id="khScheduleText">Lihat jadwal pakaian dan pelajaran hari ini</p>
+              </span>
+            </button>
+            <button type="button" class="kh-card kh-slide" data-open-page="memori"><svg class="kh-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M6 4 Q50 13 94 4 Q99.5 5 97.5 19 L90.5 76 Q88.5 87 77 90.5 L52.5 98.5 Q50 99.6 47.5 98.5 L23 90.5 Q11.5 87 9.5 76 L2.5 19 Q.5 5 6 4 Z"/></svg>
+              <span class="kh-in">
+                <span class="kh-row"><span class="kh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 3.5 3.5L16 13l4 4"/></svg></span><h3>Memori Kelas</h3><span class="kh-dots" aria-hidden="true"><i></i><i></i><i class="on"></i></span></span>
+                <p>Kenangan seru kita, disimpan rapi di satu album</p>
+              </span>
+            </button><div class="kh-card kh-peek" aria-hidden="true"><svg class="kh-shape" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0.7" y="0.7" width="98.6" height="98.6" rx="16" fill="#fff"/></svg></div>
+          </div>
+          <div class="kh-duo">
+            <button type="button" class="kh-card kh-mini kh-tilt-l" data-open-page="kas"><svg class="kh-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="0.7" y="0.7" width="98.6" height="98.6" rx="17" fill="#fff"/></svg>
+              <span class="kh-in">
+                <span class="kh-row"><span class="kh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5h.01M18 14.5h.01"/></svg></span><h3>Kas Minggu Ini</h3></span>
+                <span class="kh-big"><b id="khKasSudah">0</b> dari 43 siswa</span>
+              </span>
+            </button>
+            <button type="button" class="kh-card kh-mini kh-tilt-r" data-open-page="absensi"><svg class="kh-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="0.7" y="0.7" width="98.6" height="98.6" rx="17" fill="#fff"/></svg>
+              <span class="kh-in">
+                <span class="kh-row"><span class="kh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.4"/><path d="M4 20c.8-3.2 3-4.8 6-4.8 1.6 0 3 .5 4.1 1.5M15.5 17.5l2 2 3.5-3.8"/></svg></span><h3>Absensi Hari Ini</h3></span>
+                <span class="kh-big"><b id="khAbsenPct">0</b>% hadir</span>
+              </span>
+            </button>
+          </div>
+          <div class="kh-duo kh-bottom">
+            <button type="button" class="kh-card kh-wide" data-open-page="ranking"><svg class="kh-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M14 1.5 Q55 -2 88 8 Q99 11 94 24 L80 97 Q79 100 74 99.5 L8 99.5 Q1.5 99.5 1.5 92 L3 22 Q4 4 14 1.5 Z"/></svg>
+              <span class="kh-in"><span class="kh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a3 3 0 0 0 3.2 4M17 5h3a3 3 0 0 1-3.2 4M12 14v3M8.5 20h7M10 17h4l.6 3H9.4z"/></svg></span><span><h3>Ranking Kelas</h3><p>Lihat peringkat siswa</p></span><span class="kh-chev" aria-hidden="true">›</span></span>
+            </button>
+            <button type="button" class="kh-card kh-wide" data-open-page="jadwal"><svg class="kh-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M86 1.5 Q45 -2 12 8 Q1 11 6 24 L20 97 Q21 100 26 99.5 L92 99.5 Q98.5 99.5 98.5 92 L97 22 Q96 4 86 1.5 Z"/></svg>
+              <span class="kh-in"><span class="kh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span><h3>Jadwal Pelajaran</h3><p>Lihat jadwal hari ini</p></span><span class="kh-chev" aria-hidden="true">›</span></span>
+            </button>
+          </div>
         </div>
       </div>
       <div id="stuHome"></div>
@@ -1858,6 +2033,7 @@ html.assistant-open .assistant-fab{display:none!important}
 
     <!-- JADWAL -->
     <section class="page" id="page-jadwal" aria-label="Jadwal pakaian dan pelajaran">
+      <div class="kh-soon"><div class="kh-head"><svg class="kh-logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#fff" stroke-width="3"/><path d="M31 11 L17 37 M17 24 L30 12 M19.5 26.5 L32 37" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg><div class="kh-title">KENCANA 10.2</div></div><div class="kh-soon-card"><svg class="kh-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M7 1.5 Q50 -1.5 93 1.5 Q99 2.5 97.5 16 L92.5 87 Q91.5 97 81 95.5 Q50 89.5 19 95.5 Q8.5 97 7.5 87 L2.5 16 Q1 2.5 7 1.5 Z"/></svg><div class="kh-in"><span class="kh-soon-name">Jadwal</span><h2>Segera Hadir</h2><p>Halaman Jadwal lagi disiapkan. Nanti dibuka satu-satu ya.</p></div></div></div>
       <div class="section-head"><h2 class="split-title">Jadwal Kelas</h2><p>Jadwal pakaian dan jadwal pelajaran Senin sampai Jumat. Tiap hari sekolah ada 3 atau 4 pelajaran. Sabtu dan Minggu libur.</p></div>
       <div class="card today-card" id="scheduleTodayCard"></div>
       <div class="section-head"><h2 class="split-title">Senin sampai Minggu</h2><p id="scheduleHint">Hari ini ditandai. Sabtu dan Minggu libur.</p></div>
@@ -1866,6 +2042,7 @@ html.assistant-open .assistant-fab{display:none!important}
 
     <!-- PEMBERITAHUAN -->
     <section class="page" id="page-pemberitahuan" aria-label="Pemberitahuan kelas">
+      <div class="kh-soon"><div class="kh-head"><svg class="kh-logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#fff" stroke-width="3"/><path d="M31 11 L17 37 M17 24 L30 12 M19.5 26.5 L32 37" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg><div class="kh-title">KENCANA 10.2</div></div><div class="kh-soon-card"><svg class="kh-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M7 1.5 Q50 -1.5 93 1.5 Q99 2.5 97.5 16 L92.5 87 Q91.5 97 81 95.5 Q50 89.5 19 95.5 Q8.5 97 7.5 87 L2.5 16 Q1 2.5 7 1.5 Z"/></svg><div class="kh-in"><span class="kh-soon-name">Pemberitahuan</span><h2>Segera Hadir</h2><p>Halaman Pemberitahuan lagi disiapkan. Nanti dibuka satu-satu ya.</p></div></div></div>
       <div class="section-head"><h2 class="split-title">Pemberitahuan</h2><p id="announcementHint">Info kelas dari admin, terbaru di atas.</p></div>
       <div id="announcementAdminTools" class="hidden">
         <form class="card grid" id="announcementForm" novalidate>
@@ -1888,6 +2065,7 @@ html.assistant-open .assistant-fab{display:none!important}
 
     <!-- ANGGOTA (Admin) -->
     <section class="page" id="page-anggota" aria-label="Anggota kelas">
+      <div class="kh-soon"><div class="kh-head"><svg class="kh-logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#fff" stroke-width="3"/><path d="M31 11 L17 37 M17 24 L30 12 M19.5 26.5 L32 37" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg><div class="kh-title">KENCANA 10.2</div></div><div class="kh-soon-card"><svg class="kh-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M7 1.5 Q50 -1.5 93 1.5 Q99 2.5 97.5 16 L92.5 87 Q91.5 97 81 95.5 Q50 89.5 19 95.5 Q8.5 97 7.5 87 L2.5 16 Q1 2.5 7 1.5 Z"/></svg><div class="kh-in"><span class="kh-soon-name">Anggota</span><h2>Segera Hadir</h2><p>Halaman Anggota lagi disiapkan. Nanti dibuka satu-satu ya.</p></div></div></div>
       <div class="section-head"><h2 class="split-title">Anggota Kelas</h2><p id="memberCountLabel">0 dari 43 siswa terisi.</p></div>
       <form class="card grid" id="memberForm" novalidate>
         <h3 id="memberFormTitle">Tambah siswa</h3>
@@ -1919,6 +2097,7 @@ html.assistant-open .assistant-fab{display:none!important}
 
     <!-- ABSENSI -->
     <section class="page" id="page-absensi" aria-label="Absensi">
+      <div class="kh-soon"><div class="kh-head"><svg class="kh-logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#fff" stroke-width="3"/><path d="M31 11 L17 37 M17 24 L30 12 M19.5 26.5 L32 37" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg><div class="kh-title">KENCANA 10.2</div></div><div class="kh-soon-card"><svg class="kh-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M7 1.5 Q50 -1.5 93 1.5 Q99 2.5 97.5 16 L92.5 87 Q91.5 97 81 95.5 Q50 89.5 19 95.5 Q8.5 97 7.5 87 L2.5 16 Q1 2.5 7 1.5 Z"/></svg><div class="kh-in"><span class="kh-soon-name">Absensi</span><h2>Segera Hadir</h2><p>Halaman Absensi lagi disiapkan. Nanti dibuka satu-satu ya.</p></div></div></div>
       <div class="section-head"><h2 class="split-title">Absensi Kelas</h2><p>H = Hadir · I = Izin · S = Sakit · A = Alpa</p></div>
       <div class="card grid">
         <div class="toolbar">
@@ -1935,6 +2114,7 @@ html.assistant-open .assistant-fab{display:none!important}
 
     <!-- UANG KAS -->
     <section class="page" id="page-kas" aria-label="Uang kas">
+      <div class="kh-soon"><div class="kh-head"><svg class="kh-logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#fff" stroke-width="3"/><path d="M31 11 L17 37 M17 24 L30 12 M19.5 26.5 L32 37" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg><div class="kh-title">KENCANA 10.2</div></div><div class="kh-soon-card"><svg class="kh-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M7 1.5 Q50 -1.5 93 1.5 Q99 2.5 97.5 16 L92.5 87 Q91.5 97 81 95.5 Q50 89.5 19 95.5 Q8.5 97 7.5 87 L2.5 16 Q1 2.5 7 1.5 Z"/></svg><div class="kh-in"><span class="kh-soon-name">Uang Kas</span><h2>Segera Hadir</h2><p>Halaman Uang Kas lagi disiapkan. Nanti dibuka satu-satu ya.</p></div></div></div>
       <div class="section-head"><h2 class="split-title">Uang Kas Kelas</h2><p>Rp3.000 per minggu, boleh dicicil dan boleh bayar lebih.</p></div>
       <div class="grid stats" id="kasStats"></div>
       <div class="section-head"><h2 class="split-title">Minggu Ini</h2><p id="kasWeekLabel">—</p></div>
@@ -2022,6 +2202,7 @@ html.assistant-open .assistant-fab{display:none!important}
 
     <!-- REKAP BULANAN -->
     <section class="page" id="page-rekap" aria-label="Rekap bulanan">
+      <div class="kh-soon"><div class="kh-head"><svg class="kh-logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#fff" stroke-width="3"/><path d="M31 11 L17 37 M17 24 L30 12 M19.5 26.5 L32 37" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg><div class="kh-title">KENCANA 10.2</div></div><div class="kh-soon-card"><svg class="kh-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M7 1.5 Q50 -1.5 93 1.5 Q99 2.5 97.5 16 L92.5 87 Q91.5 97 81 95.5 Q50 89.5 19 95.5 Q8.5 97 7.5 87 L2.5 16 Q1 2.5 7 1.5 Z"/></svg><div class="kh-in"><span class="kh-soon-name">Rekap</span><h2>Segera Hadir</h2><p>Halaman Rekap lagi disiapkan. Nanti dibuka satu-satu ya.</p></div></div></div>
       <div class="section-head"><h2 class="split-title">Rekap Bulanan</h2><p>Rekap uang kas dan absensi dalam satu bulan.</p></div>
       <div class="card grid">
         <div class="field"><label for="recapMonth">Pilih bulan</label><input id="recapMonth" type="month"></div>
@@ -2044,6 +2225,7 @@ html.assistant-open .assistant-fab{display:none!important}
 
     <!-- RANKING -->
     <section class="page" id="page-ranking" aria-label="Ranking kelas">
+      <div class="kh-soon"><div class="kh-head"><svg class="kh-logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#fff" stroke-width="3"/><path d="M31 11 L17 37 M17 24 L30 12 M19.5 26.5 L32 37" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg><div class="kh-title">KENCANA 10.2</div></div><div class="kh-soon-card"><svg class="kh-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M7 1.5 Q50 -1.5 93 1.5 Q99 2.5 97.5 16 L92.5 87 Q91.5 97 81 95.5 Q50 89.5 19 95.5 Q8.5 97 7.5 87 L2.5 16 Q1 2.5 7 1.5 Z"/></svg><div class="kh-in"><span class="kh-soon-name">Ranking</span><h2>Segera Hadir</h2><p>Halaman Ranking lagi disiapkan. Nanti dibuka satu-satu ya.</p></div></div></div>
       <div class="section-head"><h2 class="split-title">Ranking Kelas</h2>
         <p>Skor gabungan dari total bayar kas dan persen kehadiran. Ketuk nama siswa untuk melihat riwayat setoran kasnya. Ranking mulai dari nol lagi setiap awal bulan.</p></div>
       <div class="field" style="margin-bottom:14px"><label for="rankMonth">Pilih bulan</label><input id="rankMonth" type="month"></div>
@@ -2064,6 +2246,7 @@ html.assistant-open .assistant-fab{display:none!important}
     </section>
 
     <section class="page" id="page-memori" aria-label="Memori kelas">
+      <div class="kh-soon"><div class="kh-head"><svg class="kh-logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#fff" stroke-width="3"/><path d="M31 11 L17 37 M17 24 L30 12 M19.5 26.5 L32 37" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg><div class="kh-title">KENCANA 10.2</div></div><div class="kh-soon-card"><svg class="kh-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M7 1.5 Q50 -1.5 93 1.5 Q99 2.5 97.5 16 L92.5 87 Q91.5 97 81 95.5 Q50 89.5 19 95.5 Q8.5 97 7.5 87 L2.5 16 Q1 2.5 7 1.5 Z"/></svg><div class="kh-in"><span class="kh-soon-name">Memori</span><h2>Segera Hadir</h2><p>Halaman Memori lagi disiapkan. Nanti dibuka satu-satu ya.</p></div></div></div>
       <div class="mem-hero">
         <span class="mem-eyebrow">📸 Album KCA 10,2</span>
         <h2 class="split-title">Memori Kelas</h2>
@@ -2111,6 +2294,7 @@ html.assistant-open .assistant-fab{display:none!important}
 
     <!-- KALENDER ACARA + ULANG TAHUN -->
     <section class="page" id="page-kalender" aria-label="Kalender acara dan ulang tahun">
+      <div class="kh-soon"><div class="kh-head"><svg class="kh-logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#fff" stroke-width="3"/><path d="M31 11 L17 37 M17 24 L30 12 M19.5 26.5 L32 37" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg><div class="kh-title">KENCANA 10.2</div></div><div class="kh-soon-card"><svg class="kh-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M7 1.5 Q50 -1.5 93 1.5 Q99 2.5 97.5 16 L92.5 87 Q91.5 97 81 95.5 Q50 89.5 19 95.5 Q8.5 97 7.5 87 L2.5 16 Q1 2.5 7 1.5 Z"/></svg><div class="kh-in"><span class="kh-soon-name">Kalender</span><h2>Segera Hadir</h2><p>Halaman Kalender lagi disiapkan. Nanti dibuka satu-satu ya.</p></div></div></div>
       <div class="section-head"><h2 class="split-title">Kalender Kelas</h2><p>Acara kelas dan ulang tahun teman, yang terdekat di paling atas.</p></div>
       <div id="eventAdminTools" class="hidden">
         <form class="card cal-form" id="eventForm" novalidate>
@@ -2140,6 +2324,7 @@ html.assistant-open .assistant-fab{display:none!important}
 
     <!-- STATISTIK KELAS -->
     <section class="page" id="page-statistik" aria-label="Statistik kelas">
+      <div class="kh-soon"><div class="kh-head"><svg class="kh-logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#fff" stroke-width="3"/><path d="M31 11 L17 37 M17 24 L30 12 M19.5 26.5 L32 37" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg><div class="kh-title">KENCANA 10.2</div></div><div class="kh-soon-card"><svg class="kh-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M7 1.5 Q50 -1.5 93 1.5 Q99 2.5 97.5 16 L92.5 87 Q91.5 97 81 95.5 Q50 89.5 19 95.5 Q8.5 97 7.5 87 L2.5 16 Q1 2.5 7 1.5 Z"/></svg><div class="kh-in"><span class="kh-soon-name">Statistik</span><h2>Segera Hadir</h2><p>Halaman Statistik lagi disiapkan. Nanti dibuka satu-satu ya.</p></div></div></div>
       <div class="section-head"><h2 class="split-title">Statistik Kelas</h2><p>Kehadiran dan uang kas per bulan, dari data absensi dan kas yang sudah dicatat.</p></div>
       <div class="grid stats" id="statSummary"></div>
       <div class="section-head"><h2 class="split-title">Kehadiran per Bulan</h2><p>Persen hadir dari hari sekolah yang absensinya dicatat.</p></div>
@@ -2151,6 +2336,7 @@ html.assistant-open .assistant-fab{display:none!important}
 
     <!-- FITUR KELAS -->
     <section class="page" id="page-fitur" aria-label="Fitur kelas">
+      <div class="kh-soon"><div class="kh-head"><svg class="kh-logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#fff" stroke-width="3"/><path d="M31 11 L17 37 M17 24 L30 12 M19.5 26.5 L32 37" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg><div class="kh-title">KENCANA 10.2</div></div><div class="kh-soon-card"><svg class="kh-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M7 1.5 Q50 -1.5 93 1.5 Q99 2.5 97.5 16 L92.5 87 Q91.5 97 81 95.5 Q50 89.5 19 95.5 Q8.5 97 7.5 87 L2.5 16 Q1 2.5 7 1.5 Z"/></svg><div class="kh-in"><span class="kh-soon-name">Fitur Kelas</span><h2>Segera Hadir</h2><p>Halaman Fitur Kelas lagi disiapkan. Nanti dibuka satu-satu ya.</p></div></div></div>
       <div class="section-head"><h2 class="split-title">Fitur Kelas</h2></div>
       <p class="feature-intro">Pilih satu fitur dulu. Isinya dibuka satu-satu biar lega dan nggak bikin pusing.</p>
       <div class="feature-menu" role="tablist" aria-label="Pilih fitur kelas">
@@ -2291,6 +2477,7 @@ html.assistant-open .assistant-fab{display:none!important}
 
     <!-- PENGATURAN / AKUN -->
     <section class="page" id="page-pengaturan" aria-label="Pengaturan">
+      <div class="kh-soon"><div class="kh-head"><svg class="kh-logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#fff" stroke-width="3"/><path d="M31 11 L17 37 M17 24 L30 12 M19.5 26.5 L32 37" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg><div class="kh-title">KENCANA 10.2</div></div><div class="kh-soon-card"><svg class="kh-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M7 1.5 Q50 -1.5 93 1.5 Q99 2.5 97.5 16 L92.5 87 Q91.5 97 81 95.5 Q50 89.5 19 95.5 Q8.5 97 7.5 87 L2.5 16 Q1 2.5 7 1.5 Z"/></svg><div class="kh-in"><span class="kh-soon-name">Pengaturan</span><h2>Segera Hadir</h2><p>Halaman Pengaturan lagi disiapkan. Nanti dibuka satu-satu ya.</p></div></div></div>
       <div class="section-head"><h2 class="split-title">Pengaturan</h2><p id="settingsWho">—</p></div>
       <div class="row" style="margin-bottom:14px"><button type="button" class="btn small" id="tutorialReplayBtn">Lihat tutorial lagi</button></div>
       <div class="card grid" id="installCard">
@@ -2415,17 +2602,14 @@ html.assistant-open .assistant-fab{display:none!important}
   </main>
 
   <nav class="bottom-nav" aria-label="Navigasi utama">
-    <div class="bottom-nav-inner glass">
-      <button type="button" class="stu-tab" data-stu-tab="beranda"><i aria-hidden="true">🏠</i>Beranda</button>
-      <button type="button" class="stu-tab" data-stu-tab="jadwal"><i aria-hidden="true">📚</i>Jadwal</button>
-      <button type="button" class="stu-tab" data-stu-tab="absensi"><i aria-hidden="true">✅</i>Absen</button>
-      <button type="button" class="stu-tab" data-stu-tab="kas"><i aria-hidden="true">💰</i>Kas</button>
-      <button type="button" class="stu-tab" data-stu-tab="pemberitahuan"><i aria-hidden="true">📣</i>Info<span class="notif-badge hidden" id="notifBadge" aria-label="Pemberitahuan baru">0</span></button>
-      <button type="button" class="nav-side" id="navCurrentBtn">Beranda</button>
-      <button type="button" class="orbit-open-btn" id="orbitOpenBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Buka menu gelembung orbit">
-        <span class="dots-icon" aria-hidden="true">•••</span><span>Menu</span>
-      </button>
-      <button type="button" class="nav-side" data-theme-toggle aria-label="Ganti tema terang atau gelap">☾ Gelap</button>
+    <div class="bottom-nav-inner">
+      <svg class="kh-nav-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 52 Q16 38 34 40 Q40 40 44 26 Q47 14 50 14 Q53 14 56 26 Q60 40 66 40 Q84 38 100 52 L100 100 L0 100 Z"/></svg>
+      <div class="kh-nav-row">
+      <button type="button" class="kh-nav-btn" data-open-page="beranda" aria-label="Beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9.5h12V10"/></svg></button><button type="button" class="kh-nav-btn" data-open-page="kas" aria-label="Uang Kas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16.5 15h.01"/></svg></button><button type="button" class="kh-nav-btn" data-open-page="anggota" aria-label="Anggota"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19.5c.7-3 2.8-4.5 5.5-4.5s4.8 1.5 5.5 4.5"/><circle cx="17" cy="10" r="2.6"/><path d="M16.5 15.2c2 .3 3.4 1.7 4 4.3"/></svg></button>
+      <button type="button" class="kh-nav-btn kh-nav-center" id="orbitOpenBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Buka semua menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></button>
+      <button type="button" class="kh-nav-btn" data-open-page="statistik" aria-label="Statistik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M10 20V6M15 20v-10M20 20v-4"/></svg></button><button type="button" class="kh-nav-btn" data-open-page="kalender" aria-label="Kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button type="button" class="kh-nav-btn" data-open-page="pengaturan" aria-label="Pengaturan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/><circle cx="12" cy="12" r="7.2" stroke-dasharray="3.4 2.2"/></svg></button>
+      <button type="button" id="navCurrentBtn" aria-hidden="true" tabindex="-1">Beranda</button>
+      </div>
     </div>
   </nav>
 </div>
@@ -3388,7 +3572,8 @@ function selectOrbitMenu(menu){
 function showPage(page,instant){
   const allowed=menusForRole().map(m=>m.page);
   if(!allowed.includes(page))page="beranda";
-  currentPage=page;
+  currentPage=page;document.body.dataset.page=page;
+  $$(".kh-nav-btn[data-open-page]").forEach(b=>b.classList.toggle("on",b.dataset.openPage===page));
   $$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));
   const menu=menusForRole().find(m=>m.page===page);
   $("#navCurrentBtn").textContent=menu?menu.icon+" "+(menu.shortLabel||menu.label):"Beranda";
@@ -3827,6 +4012,9 @@ function renderDashboard(){
   const week=weekInfo(),att=attendanceOn(todayISO());
   $("#dashDate").textContent=fmtDate(todayISO());
   var kcaTopSaldo=$("#kcaTopSaldo"); if(kcaTopSaldo)kcaTopSaldo.textContent=rupiah(totalBalance());
+  var khKas=$("#khKasSudah"); if(khKas)khKas.textContent=week.sudah;
+  var khAbs=$("#khAbsenPct"); if(khAbs)khAbs.textContent=att.percent;
+  var khAnn=$("#khAnnText"); if(khAnn)khAnn.textContent=announcements.length?(announcements[0].title+(announcements[0].body?" — "+announcements[0].body:"")):"Belum ada pemberitahuan";
   $("#dashStats").innerHTML=
     statCard("Total saldo kas",rupiah(totalBalance()),"semua transaksi")
     +statCard("Anggota terisi",members.length+" / "+CLASS_SIZE,"siswa")
@@ -9051,11 +9239,16 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
   if(!clockEl||!dateEl)return;
   function tick(){
     var now=new Date();
-    clockEl.textContent=now.toLocaleTimeString("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).replace(/\./g,":");
+    clockEl.textContent=now.toLocaleTimeString("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",hour12:false}).replace(/:/g,".");
     dateEl.textContent=now.toLocaleDateString("id-ID",{timeZone:"Asia/Jakarta",weekday:"long",day:"numeric",month:"long",year:"numeric"});
   }
   tick(); setInterval(tick,1000);
 })();
+</script>
+<script>
+(function(){var c=document.getElementById("khCarousel");if(!c)return;
+function center(){var f=c.querySelector(".kh-slide");if(f)c.scrollLeft=f.offsetLeft-(c.clientWidth-f.offsetWidth)/2;}
+center();window.addEventListener("resize",center);})();
 </script>
 </body>
 </html>
