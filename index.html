@@ -876,6 +876,30 @@ html[data-theme="dark"] .mem-number{color:#0c1420}
 }
 
 
+
+/* ===== Beranda atas baru (desain Ray): header + kartu besar ===== */
+.kca-top{margin:14px calc(clamp(14px,4vw,28px) * -1) 26px;padding:22px clamp(16px,4.5vw,30px) 30px;
+  background:linear-gradient(165deg,#4a4f57,#33373e 58%,#262a30);color:#fff;
+  border-radius:0 0 38px 38px;box-shadow:0 18px 34px rgba(20,24,30,.28)}
+.kca-top-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.kca-top-logo{flex:none;width:44px;height:44px;border:2.5px solid #fff;border-radius:50%;
+  display:grid;place-items:center;font-size:24px;font-weight:950;font-style:italic;line-height:1}
+.kca-top-title{font-size:clamp(24px,6.6vw,34px);font-weight:950;letter-spacing:.04em;line-height:1}
+.kca-top-card{background:linear-gradient(160deg,#ffffff,#f2f3f5);color:#1c2026;
+  border-radius:34px 40px 30px 42px/38px 34px 44px 32px;
+  padding:clamp(20px,5.5vw,30px);min-height:210px;display:flex;flex-direction:column;
+  box-shadow:0 16px 30px rgba(0,0,0,.30),inset 0 1px 0 #fff;
+  animation:kcaTopIn .55s cubic-bezier(.22,1.36,.36,1) both}
+@keyframes kcaTopIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.kca-top-label{font-size:12.5px;font-weight:950;letter-spacing:.09em;text-transform:uppercase;color:#6b7280}
+.kca-top-saldo{font-size:clamp(34px,9.5vw,52px);font-weight:950;letter-spacing:-.03em;line-height:1.05;margin-top:4px;overflow-wrap:anywhere}
+.kca-top-date{margin-top:16px;font-size:clamp(16px,4.6vw,20px);font-weight:850;color:#333a44}
+.kca-top-clock{margin-top:auto;padding-top:18px;text-align:right;
+  font-size:clamp(26px,7.6vw,40px);font-weight:950;letter-spacing:.01em;line-height:1;
+  font-variant-numeric:tabular-nums}
+.kca-top-clock small{font-size:.42em;font-weight:900;color:#6b7280;letter-spacing:.08em}
+@media(prefers-reduced-motion:reduce){.kca-top-card{animation:none}}
+
 /* Card Memori Kelas di Beranda */
 .home-mem-card{position:relative;overflow:visible;padding:12px 12px 0;border-radius:30px 36px 28px 34px;
   background:linear-gradient(160deg,var(--surface2),var(--surface));border:1.5px solid var(--line);
@@ -1783,6 +1807,18 @@ html.assistant-open .assistant-fab{display:none!important}
   <main class="wrap" id="mainWrap">
     <!-- BERANDA -->
     <section class="page" id="page-beranda" aria-label="Beranda">
+      <div class="kca-top">
+        <div class="kca-top-head">
+          <div class="kca-top-logo" aria-hidden="true">K</div>
+          <div class="kca-top-title">KENCANA 10.2</div>
+        </div>
+        <div class="kca-top-card">
+          <div class="kca-top-label">Saldo kas</div>
+          <div class="kca-top-saldo" id="kcaTopSaldo">—</div>
+          <div class="kca-top-date" id="kcaTopDate">—</div>
+          <div class="kca-top-clock"><span id="kcaTopClock">--:--:--</span> <small>WIB</small></div>
+        </div>
+      </div>
       <div id="stuHome"></div>
       <div id="admHome"></div>
       <div id="smartReminderHome"></div>
@@ -3790,6 +3826,7 @@ function renderStudentHome(){
 function renderDashboard(){
   const week=weekInfo(),att=attendanceOn(todayISO());
   $("#dashDate").textContent=fmtDate(todayISO());
+  var kcaTopSaldo=$("#kcaTopSaldo"); if(kcaTopSaldo)kcaTopSaldo.textContent=rupiah(totalBalance());
   $("#dashStats").innerHTML=
     statCard("Total saldo kas",rupiah(totalBalance()),"semua transaksi")
     +statCard("Anggota terisi",members.length+" / "+CLASS_SIZE,"siswa")
@@ -9005,6 +9042,19 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
       alert("Tombol instal dari Chrome belum muncul.\n\nCoba pakai aplikasi ini sebentar, muat ulang halamannya, lalu ketuk tombol ini lagi.\n\nAtau lewat menu Chrome (⋮) cari \u201cInstal aplikasi\u201d / \u201cTambahkan ke layar utama\u201d.");
     }
   });
+})();
+</script>
+<script>
+/* Jam + kalender kartu atas Beranda (WIB, update tiap detik) */
+(function(){
+  var clockEl=document.getElementById("kcaTopClock"),dateEl=document.getElementById("kcaTopDate");
+  if(!clockEl||!dateEl)return;
+  function tick(){
+    var now=new Date();
+    clockEl.textContent=now.toLocaleTimeString("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).replace(/\./g,":");
+    dateEl.textContent=now.toLocaleDateString("id-ID",{timeZone:"Asia/Jakarta",weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  }
+  tick(); setInterval(tick,1000);
 })();
 </script>
 </body>
