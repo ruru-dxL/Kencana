@@ -1743,7 +1743,7 @@ body[data-page="beranda"] main.wrap{padding-top:0}
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .kh-duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,5vw,34px);padding:0 18px}
 .kh-mini{height:clamp(104px,14.5vh,124px);border:none;background:none;padding:0;text-align:left;font:inherit;cursor:pointer}
-.kh-mini .kh-in{padding:16px 18px}
+.kh-mini .kh-in{padding:15px 14px}
 .kh-mini h3{font-size:clamp(15px,4.3vw,18px);font-weight:750;line-height:1.18;color:#23282f}
 .kh-mini .kh-big{margin-top:auto;font-size:15px;color:#6b7280;font-weight:600}
 .kh-mini .kh-big b{font-size:27px;font-weight:850;color:#23282f;letter-spacing:-.02em}
@@ -2193,11 +2193,11 @@ main.wrap{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
 .kh-led{margin-bottom:14px}
 .kh-led-panel{gap:3px;padding:8px 9px;border-radius:12px}
 .kh-digit{width:15px;height:28px}
-.kh-digit .sg{top:12.3px}
+.kh-digit .sg{top:10.8px}
 .kh-digit .sf,.kh-digit .sb{height:11.5px}
 .kh-digit .se,.kh-digit .sc{height:11.5px}
 .kh-colon{height:28px}
-.kh-colon i:first-child{top:7px}.kh-colon i:last-child{bottom:7px}
+.kh-colon i:first-child{top:6px}.kh-colon i:last-child{bottom:6px}
 .kh-led-wib{align-self:flex-end;margin-left:2px;padding-bottom:1px;font-size:8.5px;font-weight:800;
   letter-spacing:.06em;color:rgba(255,255,255,.72);line-height:1}
 @media(max-width:380px){
@@ -2233,6 +2233,100 @@ main.wrap{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
 @media(max-width:380px){
   .kh-top .kh-in{padding:12px 27px 14px 25px}
 }
+
+/* ===== FINAL persis foto Ray: 3D + liquid glass + GSAP motion =====
+   Skill Ray: mobile_first_ui (360-430px, sentuh >=44px), design_system_builder
+   (token warna), color_typography, accessibility_a11y (kontras, reduced-motion),
+   dashboard_design (angka penting dulu), frontend_craft, performance_optimization
+   (transform/opacity saja), testing_qa, superpowers_workflow. */
+:root{--kh-ink:#23282f;--kh-muted:#5d6673;--kh-surface:#f7f8fa;--kh-bg1:#565c64;--kh-bg2:#2b2f35;--kh-radius:28px}
+.kca-home{background:radial-gradient(560px 360px at 88% -8%,rgba(255,255,255,.16),transparent 65%),radial-gradient(420px 300px at -10% 55%,rgba(255,255,255,.07),transparent 60%),linear-gradient(168deg,var(--kh-bg1),#3c4148 45%,var(--kh-bg2))}
+.kh-head{padding:4px 16px 0}
+.kh-logo{width:44px;height:44px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.kh-title{font-size:clamp(26px,7.4vw,34px);text-shadow:0 2px 8px rgba(0,0,0,.30)}
+.kh-stack{gap:clamp(14px,2.2vh,20px);margin-top:16px}
+/* Kartu: timbul 3D nyata + liquid glass (highlight cair mengikuti sentuhan) */
+.kh-card,.kh-soon-card{--mx:50%;--my:18%;will-change:transform;
+  filter:drop-shadow(0 5px 0 rgba(108,116,129,.95)) drop-shadow(0 10px 12px rgba(5,7,10,.50)) drop-shadow(0 26px 32px rgba(5,7,10,.42))}
+.kh-card::after,.kh-soon-card::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:var(--kh-radius);
+  background:
+    radial-gradient(240px 150px at var(--mx) var(--my),rgba(255,255,255,.55),rgba(255,255,255,0) 62%),
+    linear-gradient(115deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,0) 38%),
+    linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 22%,rgba(35,40,47,0) 72%,rgba(35,40,47,.16));
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -6px 12px rgba(35,40,47,.08),inset 6px 0 12px rgba(255,255,255,.28),inset -6px 0 12px rgba(35,40,47,.06);
+  mix-blend-mode:normal;transition:opacity .25s}
+.kh-shape path,.kh-shape rect{fill:#fbfcfd;stroke:rgba(35,40,47,.20);stroke-width:.55}
+.kh-ico{background:linear-gradient(145deg,#ffffff,#e8ebef);box-shadow:inset 0 1px 0 #fff,0 3px 7px rgba(35,40,47,.16)}
+/* Kartu atas persis foto: ringkas, saldo besar, tanggal kiri bawah, jam LED kanan bawah */
+.kh-top{flex:0 0 auto;margin:0 18px}
+.kh-top .kh-in{padding:16px 23px 20px 24px;gap:2px}
+.kh-top .kh-ico{width:36px;height:36px;border-radius:11px}
+.kh-top .kh-ico svg{width:20px;height:20px}
+.kh-label{font-size:16px;font-weight:650;color:#333a44}
+.kh-eye{width:44px;height:44px;min-width:44px;min-height:44px}
+.kh-saldo{font-size:clamp(42px,12.5vw,58px);font-weight:850;letter-spacing:-.035em;line-height:1.05;color:var(--kh-ink)}
+.kh-top-foot{margin-top:10px;align-items:flex-end;gap:10px}
+.kh-date{font-size:clamp(10px,3vw,12.5px);letter-spacing:-.01em;font-weight:600;color:#333a44;gap:6px;padding-bottom:6px;flex:1 1 auto;min-width:0}
+.kh-date svg{width:17px;height:17px}
+/* Jam LED 3D seperti foto: panel gelap, segmen putih menyala, titik dua berkedip */
+.kh-led-panel{gap:3px;padding:8px 9px;border-radius:13px;
+  background:linear-gradient(180deg,#333b46,#1a1f27 70%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.28),inset 0 -8px 12px rgba(0,0,0,.55),0 6px 0 rgba(90,98,110,.85),0 12px 18px rgba(10,13,18,.45)}
+.kh-digit{width:12.5px;height:26px}
+.kh-digit i{background:rgba(255,255,255,.08)}
+.kh-digit i.on{background:linear-gradient(180deg,#ffffff,#dfeaff);box-shadow:0 0 6px rgba(255,255,255,.98),0 0 14px rgba(190,220,255,.85),0 2px 0 rgba(120,150,190,.55)}
+.kh-digit .sa,.kh-digit .sg,.kh-digit .sd{height:4.4px;left:2px;right:2px}
+.kh-digit .sg{top:12.3px}
+.kh-digit .sf,.kh-digit .sb,.kh-digit .se,.kh-digit .sc{width:3.6px;height:10px}
+.kh-colon{width:7px;height:26px}
+.kh-colon i{width:5px;height:5px;margin-left:-2.5px}
+.kh-colon i:first-child{top:7px}.kh-colon i:last-child{bottom:7px}
+.kh-led-wib{font-size:9.5px;color:rgba(255,255,255,.78)}
+/* Infinite card busur kipas */
+.kh-carousel{flex:1.30 1 0;min-height:164px;perspective:700px}
+.kh-slide{width:70%}
+.kh-slide .kh-in{padding:22px 20px 36px}
+.kh-slide .kh-ico{width:34px;height:34px;border-radius:50%}
+.kh-slide h3{font-size:clamp(15px,4.5vw,19px);font-weight:800}
+.kh-slide p{font-size:14.5px;color:var(--kh-muted);margin-top:10px}
+.kh-dots i{width:7px;height:7px}.kh-dots i.on{width:20px;background:#3a4452}
+/* Duo + bawah */
+.kh-duo{flex:.92 1 0;min-height:108px;padding:0 16px;gap:14px}
+.kh-mini .kh-in{padding:16px 18px}
+.kh-mini h3{font-size:clamp(14px,4.1vw,17px)}
+.kh-mini .kh-ico{width:32px;height:32px;border-radius:10px}
+.kh-mini .kh-big{font-size:14.5px;color:var(--kh-muted)}
+.kh-mini .kh-big b{font-size:28px}
+.kh-bottom{flex:.76 1 0;min-height:92px}
+.kh-wide .kh-in{padding:16px 14px 24px;align-items:flex-start}
+.kh-wide .kh-ico{width:31px;height:31px;border-radius:10px;flex:none}
+.kh-wide h3{font-size:12.5px;white-space:normal;line-height:1.15}
+.kh-wide p{font-size:10.5px;color:var(--kh-muted);line-height:1.25}
+.kh-bottom .kh-wide:first-child .kh-in{padding-right:34px}
+.kh-bottom .kh-wide:last-child .kh-in{padding-left:34px;padding-right:22px}
+/* Navigasi kecil persis foto, lingkaran di dalam bar busur */
+.bottom-nav{height:calc(94px + env(safe-area-inset-bottom,0px))}
+.kh-nav-btn{width:44px;height:44px;min-width:44px;min-height:44px;position:relative;
+  background:linear-gradient(160deg,#ffffff,#eceef2);box-shadow:0 4px 0 rgba(160,168,180,.75),0 8px 14px rgba(20,24,30,.22),inset 0 1px 0 #fff}
+.kh-nav-btn.on{background:linear-gradient(160deg,#343b45,#1d222a);border-color:#1d222a}
+.kh-nav-btn.on svg{stroke:#fff}
+#orbitOpenBtn.kh-nav-center{width:62px;height:62px;transform:translateY(-15px);
+  background:linear-gradient(160deg,#ffffff,#e9ecf1);box-shadow:0 5px 0 rgba(160,168,180,.8),0 12px 20px rgba(20,24,30,.26),inset 0 0 0 5px #fff,inset 0 0 0 6.5px #dde2ea}
+.kh-nav-ripple{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(35,40,47,.45);pointer-events:none}
+.kh-nav-btn:focus-visible,.kh-card:focus-visible,.kh-eye:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:380px){
+  .kh-top{margin:0 14px}.kh-top .kh-in{padding:15px 30px 18px 27px}
+  .kh-digit{width:12px;height:25px}.kh-digit .sg{top:10.3px}
+  .kh-digit .sf,.kh-digit .sb,.kh-digit .se,.kh-digit .sc{height:9.5px}
+  .kh-colon{height:25px}
+  .kh-duo,.kh-bottom{padding:0 14px;gap:13px}
+  .kh-slide{width:72%}
+}
+@media(prefers-reduced-motion:reduce){
+  .kh-card::after,.kh-soon-card::after{transition:none}
+  .kh-colon i{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -2350,7 +2444,7 @@ main.wrap{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
               <div class="kh-row"><span class="kh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16.5 15h.01"/></svg></span><span class="kh-label">Saldo Kas</span><button type="button" class="kh-eye" id="kcaSaldoEye" aria-pressed="false" aria-label="Sembunyikan saldo"><svg class="kh-eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><svg class="kh-eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16"/><path d="M9.9 6.2A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a17.6 17.6 0 0 1-3.3 3.7M6.1 7.4A16.9 16.9 0 0 0 2.5 12S6 18 12 18c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3.2 3.2 0 0 0 4.2 4.2"/></svg></button></div>
               <div class="kh-saldo" id="kcaTopSaldo">—</div>
               <div class="kh-top-foot">
-                <span class="kh-date kh-cal-wrap"><span class="kh-cal-title"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="kcaTopDate">—</span></span><span class="kh-cal" id="kcaMiniCal" aria-hidden="true"></span></span>
+                <span class="kh-date"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="kcaTopDate">—</span></span>
                 <span class="kh-clock kh-led" id="kcaTopClock" role="timer" aria-label="Jam"><span class="kh-led-panel" aria-hidden="true"><span class="kh-digit"><i class="sa"></i><i class="sb"></i><i class="sc"></i><i class="sd"></i><i class="se"></i><i class="sf"></i><i class="sg"></i></span><span class="kh-digit"><i class="sa"></i><i class="sb"></i><i class="sc"></i><i class="sd"></i><i class="se"></i><i class="sf"></i><i class="sg"></i></span><span class="kh-colon" id="kcaLedColon"><i></i><i></i></span><span class="kh-digit"><i class="sa"></i><i class="sb"></i><i class="sc"></i><i class="sd"></i><i class="se"></i><i class="sf"></i><i class="sg"></i></span><span class="kh-digit"><i class="sa"></i><i class="sb"></i><i class="sc"></i><i class="sd"></i><i class="se"></i><i class="sf"></i><i class="sg"></i></span><span class="kh-led-wib">WIB</span></span></span>
               </div>
             </div>
@@ -9780,7 +9874,7 @@ function animateTo(target){
   if(reduced||Math.abs(target-pos)<0.001){pos=target;normalize();paint();return;}
   var from=pos,start=performance.now(),dur=Math.min(460,240+Math.abs(target-from)*180);
   function frame(now){
-    var t=Math.min(1,(now-start)/dur),e=1-Math.pow(1-t,5);
+    var t=Math.min(1,(now-start)/dur),u=t-1,e=1+2.0*u*u*u+1.0*u*u;
     pos=from+(target-from)*e;paint();
     if(t<1){raf=requestAnimationFrame(frame);}
     else{anim=null;normalize();paint();}
@@ -9815,8 +9909,12 @@ function endDrag(e,cancelled){
   if(performance.now()-drag.lastT>80)vel=0; /* jari berhenti dulu: bukan lemparan */
   vel=Math.max(-3,Math.min(3,vel));
   suppressClick=drag.moved>7;
+  var target=Math.round(pos+vel*0.10);
+  /* Geser jauh pasti pindah satu kartu, walau velocity terbaca kecil */
+  if(drag.moved>step*0.35&&target===Math.round(drag.pos0))
+    target+=((pos-drag.pos0)>0?1:-1);
   drag=null;c.classList.remove("kh-dragging");
-  animateTo(Math.round(pos+vel*0.10));
+  animateTo(target);
 }
 c.addEventListener("pointerup",function(e){endDrag(e,false);});
 c.addEventListener("pointercancel",function(e){endDrag(e,true);});
@@ -9834,6 +9932,100 @@ init();
 if(window.ResizeObserver)new ResizeObserver(function(){measure();paint();}).observe(c);
 window.addEventListener("resize",init);
 if(window.IntersectionObserver)new IntersectionObserver(function(es){if(es[0].isIntersecting)init();}).observe(c);
+})();
+</script>
+
+<script>
+/* ===== Motion Beranda persis foto: GSAP + liquid glass + navigasi membal =====
+   Skill Ray: performance_optimization (transform/opacity), accessibility_a11y
+   (reduced-motion, target >=44px), testing_qa (fallback tanpa GSAP tetap jalan). */
+(function(){
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var G=window.gsap||null;
+function anim(el,from,to,dur,delay){
+  if(reduced||!el)return;
+  if(G){G.fromTo(el,from,Object.assign({duration:dur,delay:delay||0,ease:"back.out(1.6)",overwrite:"auto",clearProps:"transform,opacity"},to));}
+  else if(el.animate){
+    var kf=[{transform:from.transform||"none",opacity:from.opacity==null?1:from.opacity},
+            {transform:"none",opacity:1}];
+    el.animate(kf,{duration:dur*1000,delay:(delay||0)*1000,easing:"cubic-bezier(.22,1.36,.36,1)",fill:"backwards"});
+  }
+}
+/* Animasi masuk Beranda: header, kartu berurutan, navigasi naik */
+var entered=false;
+function enterHome(){
+  var home=document.querySelector(".kca-home");
+  if(!home||reduced)return;
+  var head=home.querySelector(".kh-head");
+  var cards=[home.querySelector(".kh-top"),home.querySelector(".kh-carousel"),
+    home.querySelector(".kh-duo:not(.kh-bottom)"),home.querySelector(".kh-bottom")];
+  anim(head,{transform:"translateY(-22px)",opacity:0},{},0.65,0);
+  cards.forEach(function(c,i){
+    anim(c,{transform:"translateY(38px) scale(.965)",opacity:0},{},0.78,0.08+i*0.11);
+  });
+  var nav=document.querySelector(".bottom-nav");
+  anim(nav,{transform:"translateY(46px)",opacity:0},{},0.7,0.42);
+  entered=true;
+}
+function maybeEnter(){
+  if(document.documentElement.dataset.auth==="in"&&document.body.dataset.page==="beranda"&&!entered){
+    requestAnimationFrame(enterHome);
+  }
+}
+new MutationObserver(maybeEnter).observe(document.documentElement,{attributes:true,attributeFilter:["data-auth"]});
+new MutationObserver(function(){
+  if(document.body.dataset.page!=="beranda"){entered=false;return;}
+  maybeEnter();
+}).observe(document.body,{attributes:true,attributeFilter:["data-page"]});
+maybeEnter();
+/* Liquid glass: highlight cair mengikuti sentuhan di tiap kartu */
+document.querySelectorAll(".kh-card,.kh-soon-card").forEach(function(card){
+  card.addEventListener("pointermove",function(e){
+    var r=card.getBoundingClientRect();if(!r.width)return;
+    card.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");
+    card.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%");
+  },{passive:true});
+});
+/* Kartu ditekan: membal lentur (bukan infinite slide, itu digeser) */
+document.querySelectorAll(".kh-mini,.kh-wide,.kh-top").forEach(function(card){
+  card.addEventListener("pointerdown",function(){
+    if(reduced)return;
+    if(G)G.to(card,{scale:.965,duration:.14,ease:"power2.out",overwrite:"auto"});
+  },{passive:true});
+  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){
+    card.addEventListener(ev,function(){
+      if(reduced||!G)return;
+      G.to(card,{scale:1,duration:.55,ease:"elastic.out(1,0.45)",overwrite:"auto",clearProps:"transform"});
+    },{passive:true});
+  });
+});
+/* Navigasi diklik: lingkaran membal, ikon membesar, cincin ripple, halaman masuk halus */
+document.querySelectorAll(".kh-nav-btn").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    if(reduced)return;
+    var center=btn.classList.contains("kh-nav-center");
+    var base=center?"translateY(-15px) ":"";
+    if(G){
+      G.fromTo(btn,{scale:.8},{scale:1,duration:.7,ease:"elastic.out(1.1,0.42)",overwrite:"auto",
+        onComplete:function(){btn.style.transform=center?"translateY(-15px)":"";}});
+      var ico=btn.querySelector("svg");
+      if(ico)G.fromTo(ico,{scale:.7,rotate:-8},{scale:1,rotate:0,duration:.65,ease:"back.out(2.4)",overwrite:"auto",clearProps:"transform"});
+    }else if(btn.animate){
+      btn.animate([{transform:base+"scale(.82)"},{transform:base+"scale(1.1)"},{transform:base+"scale(1)"}],
+        {duration:520,easing:"cubic-bezier(.22,1.36,.36,1)"});
+    }
+    var ring=document.createElement("span");ring.className="kh-nav-ripple";btn.appendChild(ring);
+    if(G)G.fromTo(ring,{scale:.65,opacity:.9},{scale:1.55,opacity:0,duration:.55,ease:"power2.out",onComplete:function(){ring.remove();}});
+    else if(ring.animate){var a=ring.animate([{transform:"scale(.65)",opacity:.9},{transform:"scale(1.55)",opacity:0}],{duration:520,easing:"ease-out"});a.onfinish=function(){ring.remove();};}
+    else ring.remove();
+    /* Halaman tujuan masuk meluncur halus sesudah showPage jalan */
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      var page=document.querySelector(".page.active");if(!page)return;
+      var target=page.querySelector(".kh-soon-card")||page.querySelector(".kca-home");
+      if(target&&page.id!=="page-beranda")anim(target,{transform:"translateY(26px) scale(.97)",opacity:0},{},0.62,0);
+    });});
+  });
+});
 })();
 </script>
 </body>
