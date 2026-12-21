@@ -8748,9 +8748,11 @@ function init(){
     btn.disabled=true; clicked=true; $("#googleLoginError").textContent="";
     auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(err){
       var c=err&&err.code;
+      /* Jangan pakai signInWithRedirect: di browser dalam aplikasi (WhatsApp/TikTok)
+         penyimpanannya terpisah, Firebase gagal "missing initial state". */
       if(c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment")
-        return auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());
-      if(c!=="auth/popup-closed-by-user"&&c!=="auth/cancelled-popup-request")
+        gerr("Login diblokir browser dalam aplikasi. Salin link situs ini, buka langsung di Chrome, lalu login lagi di sana.");
+      else if(c!=="auth/popup-closed-by-user"&&c!=="auth/cancelled-popup-request")
         gerr("Login Google gagal ("+(c||"error")+"). Coba lagi.");
     }).then(function(){ btn.disabled=false; });
   });
