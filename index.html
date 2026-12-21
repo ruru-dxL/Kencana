@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#30373c">
+<title>Lenix Kencana 10,2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Design tokens (design_system_builder) */
+:root{
+  --bg-1:#454d53; --bg-2:#2b3136; --surface:#ffffff; --surface-2:#eef1f3;
+  --ink:#2d343a; --muted:#77818a; --line:#e3e8eb;
+  --shadow:0 20px 28px rgba(0,0,0,.42),0 4px 8px rgba(0,0,0,.28);
+  --radius:28px; --gap:14px;
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);
+  background:radial-gradient(120% 70% at 50% 0%,#525b62 0%,var(--bg-1) 42%,var(--bg-2) 100%);
+  overflow-x:hidden;
+}
+button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.app{max-width:430px;margin:0 auto;min-height:100dvh;position:relative;
+  padding:calc(10px + env(safe-area-inset-top)) 18px 126px;display:flex;flex-direction:column;gap:var(--gap)}
+
+/* ---------- Header ---------- */
+header{display:flex;align-items:center;gap:10px;padding:2px 2px 0}
+.logo{width:46px;height:46px;flex:0 0 auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+h1{font-family:"Caveat",cursive;font-weight:700;color:#fff;letter-spacing:.5px;
+  font-size:clamp(27px,8vw,36px);line-height:1;white-space:nowrap;
+  text-shadow:0 3px 10px rgba(0,0,0,.35)}
+h1 .word{display:inline-block}
+
+/* ---------- Kartu 3D timbul + liquid glass ---------- */
+.warp{filter:drop-shadow(0 18px 20px rgba(0,0,0,.45)) drop-shadow(0 3px 4px rgba(0,0,0,.30))}
+.card{
+  position:relative;overflow:hidden;isolation:isolate;
+  background:linear-gradient(150deg,#ffffff 0%,#f7f9fa 46%,#e9edee 78%,#f4f7f8 100%);
+}
+.card::before{ /* kilau liquid glass */
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(90% 55% at 18% -10%,rgba(255,255,255,.95),rgba(255,255,255,0) 55%),
+    linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 47%,transparent 62%);
+  background-size:100% 100%,260% 100%;background-position:0 0,120% 0;
+  animation:shine 7s ease-in-out infinite;
+}
+.card::after{ /* tepi timbul 3D */
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,1),inset 0 -10px 18px rgba(120,135,145,.28),
+             inset 8px 0 16px rgba(255,255,255,.65),inset -8px 0 16px rgba(120,135,145,.18);
+}
+@keyframes shine{0%,55%{background-position:0 0,130% 0}85%,100%{background-position:0 0,-60% 0}}
+.card>*{position:relative;z-index:2}
+.clip-top{clip-path:url(#warpTop)}
+.clip-mid{clip-path:url(#warpMid)}
+.clip-l{clip-path:url(#warpL)}
+.clip-r{clip-path:url(#warpR)}
+
+.icon-badge{width:38px;height:38px;border-radius:12px;background:var(--surface-2);
+  display:grid;place-items:center;color:#5b666f;flex:0 0 auto;
+  box-shadow:inset 0 2px 3px #fff,inset 0 -3px 6px rgba(120,135,145,.25),0 3px 6px rgba(45,52,58,.12)}
+.icon-badge svg{width:21px;height:21px}
+
+/* ---------- Kartu atas: saldo + jam LED ---------- */
+.top-card{padding:20px 24px 24px}
+.saldo-row{display:flex;align-items:center;gap:10px}
+.saldo-row .label{font-size:17px;font-weight:600;color:#454f57}
+.eye-btn{margin-left:auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#77818a;
+  transition:transform .35s var(--ease-spring),background .25s}
+.eye-btn:active{transform:scale(.86)}
+.eye-btn svg{width:23px;height:23px}
+.saldo{font-size:clamp(52px,15vw,64px);font-weight:800;letter-spacing:-2px;line-height:1.05;color:#2d343a}
+.top-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:8px}
+.date{display:flex;align-items:center;gap:6px;color:#5b666f;font-size:11.8px;font-weight:600;line-height:1.35;max-width:40%}
+.date svg{width:18px;height:18px;flex:0 0 auto;color:#8a949d}
+
+/* Jam LED seperti foto jam dinding 3D */
+.led-panel{background:linear-gradient(160deg,#394147,#20262b 60%,#171c20);
+  border-radius:14px;padding:9px 12px 8px;display:flex;align-items:center;gap:6px;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.28),inset 0 -6px 12px rgba(0,0,0,.55),0 10px 18px rgba(0,0,0,.35)}
+.led-digit{position:relative;width:18.5px;height:33px;flex:0 0 auto}
+.seg{position:absolute;background:rgba(255,255,255,.08);border-radius:3px;transition:background .18s,box-shadow .18s}
+.seg.on{background:#fff;box-shadow:0 0 7px rgba(255,255,255,.95),0 0 16px rgba(255,255,255,.55)}
+.seg-a{top:0;left:3px;right:3px;height:6px;clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%)}
+.seg-g{top:13.5px;left:3px;right:3px;height:6px;clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%)}
+.seg-d{bottom:0;left:3px;right:3px;height:6px;clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%)}
+.seg-f{top:3px;left:0;width:6px;height:13px;clip-path:polygon(50% 0,100% 12%,100% 88%,50% 100%,0 88%,0 12%)}
+.seg-b{top:3px;right:0;width:6px;height:13px;clip-path:polygon(50% 0,100% 12%,100% 88%,50% 100%,0 88%,0 12%)}
+.seg-e{bottom:3px;left:0;width:6px;height:13px;clip-path:polygon(50% 0,100% 12%,100% 88%,50% 100%,0 88%,0 12%)}
+.seg-c{bottom:3px;right:0;width:6px;height:13px;clip-path:polygon(50% 0,100% 12%,100% 88%,50% 100%,0 88%,0 12%)}
+.led-colon{display:flex;flex-direction:column;gap:11px;padding:0 1px}
+.led-colon i{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.95)}
+.led-colon.blink i{opacity:.18;box-shadow:none}
+.led-wib{color:#aeb8bf;font-size:10px;font-weight:800;letter-spacing:1.5px;align-self:flex-end;padding-bottom:2px}
+
+/* ---------- Infinite card melengkung busur ---------- */
+.carousel{position:relative;height:188px;margin:2px -18px 0;perspective:900px;touch-action:pan-y;overflow:hidden}
+.slide{position:absolute;top:4px;left:13%;width:74%;height:174px;will-change:transform;transform-style:preserve-3d}
+.slide .card{height:100%;padding:22px 20px 34px}
+.slide .card>*{opacity:var(--fade,1)}
+.slide-head{display:flex;align-items:center;gap:12px}
+.slide-head .icon-badge{width:34px;height:34px;border-radius:11px}
+.slide-head h2{font-size:clamp(16.5px,4.7vw,20px);font-weight:800;letter-spacing:-.4px;white-space:nowrap}
+.slide p{margin-top:12px;color:var(--muted);font-size:14.5px;padding-right:18px;font-weight:500}
+.dots{position:absolute;top:38px;right:calc(13% + 16px);display:flex;gap:6px;z-index:20}
+.dots i{width:8px;height:8px;border-radius:99px;background:#c9d1d6;transition:all .45s var(--ease-spring)}
+.dots i.active{width:24px;background:#454f57}
+
+/* ---------- Grid kartu bawah ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+.mini{text-align:left;width:100%}
+.mini .card{padding:16px 17px 18px;min-height:124px;transition:transform .4s var(--ease-spring)}
+.mini:active .card{transform:translateY(3px) scale(.975)}
+.mini-head{display:flex;align-items:flex-start;gap:10px}
+.mini-head .icon-badge{width:32px;height:32px;border-radius:11px}
+.mini-head h3{font-size:15px;font-weight:800;line-height:1.25;letter-spacing:-.3px;padding-top:2px}
+.mini .chev{margin-left:auto;color:#9aa5ad;font-size:20px;font-weight:700;line-height:1;padding-top:6px}
+.mini .big{margin-top:10px;font-size:30px;font-weight:800;letter-spacing:-1px}
+.mini .big small{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0}
+.mini .sub{margin-top:8px;color:var(--muted);font-size:13.5px;font-weight:500;line-height:1.4}
+
+/* ---------- Halaman lain (Segera Hadir) ---------- */
+#pageView{display:none}
+.page-card{padding:34px 26px 40px;text-align:center}
+.page-card .icon-badge{width:64px;height:64px;border-radius:20px;margin:0 auto 16px}
+.page-card .icon-badge svg{width:32px;height:32px}
+.page-card h2{font-size:26px;font-weight:800;letter-spacing:-.5px}
+.page-card p{margin-top:10px;color:var(--muted);font-size:15px;line-height:1.55}
+
+/* ---------- Navigasi busur ---------- */
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(430px,100%);height:112px;z-index:50;
+  filter:drop-shadow(0 -10px 22px rgba(0,0,0,.35))}
+nav .wave{position:absolute;inset:0;width:100%;height:100%}
+.nav-row{position:relative;display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 26px calc(14px + env(safe-area-inset-bottom));height:100%}
+.nav-btn{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#454f57;
+  background:linear-gradient(150deg,#fff,#e8ecee);
+  box-shadow:0 8px 16px rgba(45,52,58,.22),inset 0 2px 3px #fff,inset 0 -4px 8px rgba(120,135,145,.30);
+  transition:background .3s,color .3s;overflow:hidden}
+.nav-btn svg{width:24px;height:24px;position:relative;z-index:2}
+.nav-btn.active{background:linear-gradient(150deg,#454f57,#232a2f);color:#fff}
+.nav-btn.center{width:74px;height:74px;margin-bottom:16px;color:#454f57;
+  box-shadow:0 14px 26px rgba(45,52,58,.30),inset 0 3px 5px #fff,inset 0 -7px 14px rgba(120,135,145,.35)}
+.nav-btn.center svg{width:32px;height:32px}
+.nav-btn.center.active{background:linear-gradient(150deg,#454f57,#232a2f);color:#fff}
+.ripple{position:absolute;border-radius:50%;background:rgba(69,79,87,.28);transform:scale(0);pointer-events:none;z-index:1}
+
+/* ---------- Sheet Fitur Kelas ---------- */
+.sheet-wrap{position:fixed;inset:0;z-index:60;display:none}
+.sheet-bg{position:absolute;inset:0;background:rgba(20,25,29,.55);backdrop-filter:blur(3px)}
+.sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(430px,100%);
+  background:linear-gradient(165deg,#fff,#edf0f2);border-radius:32px 32px 0 0;
+  padding:14px 22px calc(26px + env(safe-area-inset-bottom));
+  box-shadow:0 -18px 40px rgba(0,0,0,.4)}
+.sheet .grab{width:48px;height:5px;border-radius:99px;background:#ccd4d9;margin:0 auto 16px}
+.sheet h2{font-size:21px;font-weight:800;margin-bottom:16px}
+.sheet-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px}
+.sheet-item{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#454f57;
+  padding:8px 2px;border-radius:18px;transition:transform .35s var(--ease-spring)}
+.sheet-item:active{transform:scale(.9)}
+.sheet-item .icon-badge{width:52px;height:52px;border-radius:17px}
+
+#dateText{white-space:nowrap}
+@media (max-width:380px){
+  .led-digit{width:18px;height:32px}
+  .led-panel{padding:8px 10px 7px;gap:5px}
+  .date{font-size:11.5px}
+  .top-card{padding:18px 20px 22px}
+}
+@media (max-height:760px){
+  .app{gap:10px;padding-bottom:118px}
+  .logo{width:44px;height:44px}
+  .top-card{padding:16px 22px 20px}
+  .saldo{font-size:48px}
+  .carousel{height:150px}.slide{height:138px}.slide .card{padding:18px 22px 28px}
+  .mini .card{min-height:98px;padding:15px 18px 16px}
+  .mini .big{font-size:25px;margin-top:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Bentuk melengkung kartu (warp) seperti foto -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="warpTop" clipPathUnits="objectBoundingBox">
+      <path d="M.07,0 L.93,0 Q1,0,.995,.10 L.968,.82 Q.962,.955,.86,.965 Q.68,.905,.5,.958 Q.32,.905,.14,.965 Q.038,.955,.032,.82 L.005,.10 Q0,0,.07,0 Z"/>
+    </clipPath>
+    <clipPath id="warpMid" clipPathUnits="objectBoundingBox">
+      <path d="M.09,.015 L.91,.015 Q1,.015,.982,.17 L.905,.76 Q.865,.915,.5,1 Q.135,.915,.095,.76 L.018,.17 Q0,.015,.09,.015 Z"/>
+    </clipPath>
+    <clipPath id="warpL" clipPathUnits="objectBoundingBox">
+      <path d="M.10,.02 L.90,.05 Q1,.07,.985,.22 L.95,.86 Q.94,.98,.82,.985 L.16,.955 Q.03,.95,.02,.82 L.015,.20 Q.015,.04,.10,.02 Z"/>
+    </clipPath>
+    <clipPath id="warpR" clipPathUnits="objectBoundingBox">
+      <path d="M.10,.05 L.90,.02 Q.985,.04,.985,.20 L.98,.82 Q.97,.95,.84,.955 L.18,.985 Q.06,.98,.05,.86 L.015,.22 Q0,.07,.10,.05 Z"/>
+    </clipPath>
+  </defs>
+</svg>
+
+<div class="app">
+  <header>
+    <svg class="logo" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" aria-hidden="true">
+      <circle cx="32" cy="32" r="27" stroke-dasharray="150 22" transform="rotate(-38 32 32)"/>
+      <path d="M24 16 V46 H44"/>
+      <path d="M44 16 L24 46" opacity=".85"/>
+    </svg>
+    <h1 id="title">Lenix Kencana 10,2</h1>
+  </header>
+
+  <main id="homeView">
+    <!-- Kartu atas -->
+    <div class="warp anim-in">
+      <section class="card clip-top top-card" aria-label="Saldo kas">
+        <div class="saldo-row">
+          <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v2"/><path d="M3 7v10a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2Z"/><circle cx="16.5" cy="14" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+          <span class="label">Saldo Kas</span>
+          <button class="eye-btn" id="eyeBtn" aria-label="Sembunyikan saldo" aria-pressed="false">
+            <svg id="eyeOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
+            <svg id="eyeClosed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M4 4l16 16"/><path d="M9.9 6.2A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3.3 3.7M6 8.5A16.6 16.6 0 0 0 2.5 12S6 18 12 18c1.2 0 2.3-.2 3.3-.6"/></svg>
+          </button>
+        </div>
+        <div class="saldo" id="saldoText">Rp0</div>
+        <div class="top-bottom">
+          <div class="date">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+            <span id="dateText">Senin, 21 Desember 2026</span>
+          </div>
+          <div class="led-panel" role="timer" aria-label="Jam sekarang">
+            <div class="led-digit" data-digit></div>
+            <div class="led-digit" data-digit></div>
+            <div class="led-colon" id="ledColon"><i></i><i></i></div>
+            <div class="led-digit" data-digit></div>
+            <div class="led-digit" data-digit></div>
+            <span class="led-wib">WIB</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Infinite card -->
+    <section class="carousel anim-in" id="carousel" aria-label="Kartu geser">
+      <div class="dots" id="dots"><i class="active"></i><i></i><i></i></div>
+    </section>
+
+    <!-- Grid bawah -->
+    <section class="grid">
+      <button class="mini anim-in" data-page="Uang Kas">
+        <span class="warp" style="display:block"><span class="card clip-l" style="display:block">
+          <span class="mini-head">
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="3"/><path d="M6 9.5h.01M18 14.5h.01"/></svg></span>
+            <h3>Kas Minggu Ini</h3>
+          </span>
+          <span class="big" style="display:block">0 <small>dari 43 siswa</small></span>
+        </span></span>
+      </button>
+      <button class="mini anim-in" data-page="Absensi">
+        <span class="warp" style="display:block"><span class="card clip-r" style="display:block">
+          <span class="mini-head">
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.4"/><path d="M3.5 20c.8-3.4 3.4-5 6.5-5 1.5 0 2.9.4 4 1.2"/><path d="m15.5 17.5 2 2 3.5-4"/></svg></span>
+            <h3>Absensi Hari Ini</h3>
+          </span>
+          <span class="big" style="display:block">0<small>% hadir</small></span>
+        </span></span>
+      </button>
+      <button class="mini anim-in" data-page="Ranking Kelas">
+        <span class="warp" style="display:block"><span class="card clip-l" style="display:block">
+          <span class="mini-head">
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 5H4a3 3 0 0 0 3.2 4M17 5h3a3 3 0 0 1-3.2 4M12 14v3M8.5 20.5h7M12 17c-1.6 0-2.4 1.4-2.6 3.5h5.2C14.4 18.4 13.6 17 12 17Z"/></svg></span>
+            <h3>Ranking Kelas</h3><span class="chev">›</span>
+          </span>
+          <span class="sub" style="display:block">Lihat peringkat siswa</span>
+        </span></span>
+      </button>
+      <button class="mini anim-in" data-page="Jadwal Pelajaran">
+        <span class="warp" style="display:block"><span class="card clip-r" style="display:block">
+          <span class="mini-head">
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+            <h3>Jadwal Pelajaran</h3><span class="chev">›</span>
+          </span>
+          <span class="sub" style="display:block">Lihat jadwal hari ini</span>
+        </span></span>
+      </button>
+    </section>
+  </main>
+
+  <main id="pageView">
+    <div class="warp">
+      <section class="card clip-mid page-card">
+        <span class="icon-badge" id="pageIcon"></span>
+        <h2 id="pageTitle">Segera Hadir</h2>
+        <p>Halaman ini lagi dibuat pakai gaya baru Lenix Kencana 10,2.<br>Balik ke Beranda pakai tombol rumah di bawah ya.</p>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- Navigasi -->
+<nav aria-label="Navigasi utama">
+  <svg class="wave" viewBox="0 0 430 112" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="navGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6eaec"/>
+    </linearGradient></defs>
+    <path d="M0,112 L0,70 Q85,42 156,54 Q190,59 215,14 Q240,59 274,54 Q345,42 430,70 L430,112 Z" fill="url(#navGrad)"/>
+  </svg>
+  <div class="nav-row">
+    <button class="nav-btn active" data-nav="Beranda" aria-label="Beranda">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/></svg>
+    </button>
+    <button class="nav-btn" data-nav="Uang Kas" aria-label="Uang Kas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v2"/><path d="M3 7v10a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2Z"/><circle cx="16.5" cy="14" r="1.3" fill="currentColor" stroke="none"/></svg>
+    </button>
+    <button class="nav-btn" data-nav="Anggota" aria-label="Anggota">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 20c.7-3.2 3-4.8 6-4.8s5.3 1.6 6 4.8"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.5 15.4c2.4.3 4 1.8 4.5 4.6"/></svg>
+    </button>
+    <button class="nav-btn center" id="fiturBtn" aria-label="Fitur Kelas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="2.2"/><rect x="13" y="4" width="7" height="7" rx="2.2"/><rect x="4" y="13" width="7" height="7" rx="2.2"/><rect x="13" y="13" width="7" height="7" rx="2.2"/></svg>
+    </button>
+    <button class="nav-btn" data-nav="Statistik" aria-label="Statistik">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 20v-6M10 20V6M15 20v-9M20 20V9"/></svg>
+    </button>
+    <button class="nav-btn" data-nav="Jadwal Pelajaran" aria-label="Jadwal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+    </button>
+    <button class="nav-btn" data-nav="Pengaturan" aria-label="Pengaturan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- Sheet Fitur Kelas -->
+<div class="sheet-wrap" id="sheetWrap" role="dialog" aria-label="Fitur Kelas">
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet" id="sheet">
+    <div class="grab"></div>
+    <h2>Fitur Kelas</h2>
+    <div class="sheet-grid" id="sheetGrid"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const hasGsap=typeof gsap!=="undefined";
+
+/* ===== Jam LED + tanggal (WIB) ===== */
+const SEG={0:"abcdef",1:"bc",2:"abged",3:"abgcd",4:"fgbc",5:"afgcd",6:"afgedc",7:"abc",8:"abcdefg",9:"abfgcd"};
+const digitEls=$$("[data-digit]");
+digitEls.forEach(el=>{ "abcdefg".split("").forEach(s=>{
+  const i=document.createElement("i"); i.className="seg seg-"+s; i.dataset.seg=s; el.appendChild(i);
+});});
+function setDigit(el,n){ el.querySelectorAll(".seg").forEach(s=>s.classList.toggle("on",SEG[n].includes(s.dataset.seg))); }
+function tickClock(){
+  const now=new Date();
+  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).formatToParts(now);
+  const get=t=>parts.find(p=>p.type===t).value;
+  const hh=get("hour")==="24"?"00":get("hour"), mm=get("minute"), ss=+get("second");
+  [hh[0],hh[1],mm[0],mm[1]].forEach((d,i)=>setDigit(digitEls[i],+d));
+  $("#ledColon").classList.toggle("blink",ss%2===1);
+  const dp=new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",weekday:"long",day:"numeric",month:"long",year:"numeric"}).formatToParts(now);
+  const dg=t=>dp.find(p=>p.type===t).value;
+  $("#dateText").innerHTML=dg("weekday")+",<br>"+dg("day")+" "+dg("month")+" "+dg("year");
+}
+tickClock(); setInterval(tickClock,500);
+
+/* ===== Mata saldo ala DANA ===== */
+const eyeBtn=$("#eyeBtn"); let hidden=localStorage.getItem("lenix-saldo-hidden")==="1";
+function renderSaldo(){
+  $("#saldoText").textContent=hidden?"Rp••••":"Rp0";
+  $("#eyeOpen").style.display=hidden?"none":"";
+  $("#eyeClosed").style.display=hidden?"":"none";
+  eyeBtn.setAttribute("aria-pressed",hidden);
+  eyeBtn.setAttribute("aria-label",hidden?"Tampilkan saldo":"Sembunyikan saldo");
+}
+renderSaldo();
+eyeBtn.addEventListener("click",()=>{
+  hidden=!hidden; localStorage.setItem("lenix-saldo-hidden",hidden?"1":"0"); renderSaldo();
+  if(hasGsap&&!reduced) gsap.fromTo("#saldoText",{y:8,opacity:.2,scale:.96},{y:0,opacity:1,scale:1,duration:.55,ease:"back.out(2.2)"});
+});
+
+/* ===== Infinite card melengkung busur, tanpa glitch ===== */
+const ICONS={
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15L6 16Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg>',
+  calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  image:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 5-4 3.5 3L17 12l3 2.6"/></svg>',
+  wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v2"/><path d="M3 7v10a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2Z"/></svg>',
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 20c.7-3.2 3-4.8 6-4.8s5.3 1.6 6 4.8"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.5 15.4c2.4.3 4 1.8 4.5 4.6"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 20v-6M10 20V6M15 20v-9M20 20V9"/></svg>',
+  trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 5H4a3 3 0 0 0 3.2 4M17 5h3a3 3 0 0 1-3.2 4M12 14v3M8.5 20.5h7"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.4"/><path d="M3.5 20c.8-3.4 3.4-5 6.5-5 1.5 0 2.9.4 4 1.2"/><path d="m15.5 17.5 2 2 3.5-4"/></svg>',
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/></svg>'
+};
+const SLIDES=[
+  {icon:"bell",title:"Pemberitahuan",text:"Belum ada pemberitahuan",page:"Pemberitahuan"},
+  {icon:"calendar",title:"Jadwal Hari Ini",text:"Lihat jadwal pelajaran hari ini",page:"Jadwal Pelajaran"},
+  {icon:"image",title:"Memori Kelas",text:"Foto dan kenangan kelas 10,2",page:"Memori Kelas"}
+];
+const carousel=$("#carousel"), dots=$$("#dots i");
+const slideEls=SLIDES.map(s=>{
+  const d=document.createElement("div"); d.className="slide warp";
+  d.innerHTML=`<section class="card clip-mid" role="button" tabindex="0" aria-label="${s.title}">
+    <div class="slide-head"><span class="icon-badge">${ICONS[s.icon]}</span><h2>${s.title}</h2></div>
+    <p>${s.text}</p></section>`;
+  d.querySelector(".card").addEventListener("click",()=>{ if(!dragMoved) openPage(s.page,s.icon); });
+  carousel.appendChild(d); return d;
+});
+const state={offset:0};
+function wrapRel(x){ const n=SLIDES.length; return ((x%n)+n*1.5)%n-n/2; }
+function renderCarousel(){
+  slideEls.forEach((el,i)=>{
+    const rel=wrapRel(i-state.offset), a=Math.min(Math.abs(rel),1.6);
+    const x=rel*70;                       /* % lebar kartu: kartu samping ngintip seperti foto */
+    const y=Math.pow(a,2)*16-6;           /* lengkung busur: tengah paling depan & turun */
+    const rz=rel*5.5, ry=rel*-26, sc=1-a*0.07;
+    el.style.transform=`translateX(${x}%) translateY(${y}px) rotateZ(${rz}deg) rotateY(${ry}deg) scale(${sc})`;
+    el.style.zIndex=String(10-Math.round(a*3));
+    el.style.opacity=a>1.45?"0":"1";
+    const inner=el.querySelector(".card"); if(inner)inner.style.setProperty("--fade",String(Math.max(0,1-a*1.15)));
+  });
+  const active=((Math.round(state.offset)%SLIDES.length)+SLIDES.length)%SLIDES.length;
+  dots.forEach((d,i)=>d.classList.toggle("active",i===active));
+}
+renderCarousel();
+function snapTo(target){
+  if(hasGsap&&!reduced){
+    gsap.killTweensOf(state);
+    gsap.to(state,{offset:target,duration:.85,ease:"elastic.out(1,.78)",onUpdate:renderCarousel});
+  }else{ state.offset=target; renderCarousel(); }
+}
+let dragging=false,dragMoved=false,startX=0,startOffset=0,lastX=0,lastT=0,velocity=0,autoTimer=null;
+carousel.addEventListener("pointerdown",e=>{
+  dragging=true;dragMoved=false;startX=lastX=e.clientX;startOffset=state.offset;lastT=performance.now();velocity=0;
+  carousel.setPointerCapture(e.pointerId); stopAuto();
+  if(hasGsap) gsap.killTweensOf(state);
+});
+carousel.addEventListener("pointermove",e=>{
+  if(!dragging)return;
+  const dx=e.clientX-startX;
+  if(Math.abs(dx)>7)dragMoved=true;
+  const now=performance.now();
+  velocity=(e.clientX-lastX)/Math.max(now-lastT,1); lastX=e.clientX;lastT=now;
+  state.offset=startOffset-dx/(carousel.clientWidth*0.52);
+  renderCarousel();
+});
+function endDrag(){
+  if(!dragging)return; dragging=false;
+  const fling=Math.abs(velocity)>0.45?Math.sign(velocity)*-1:0;
+  snapTo(Math.round(state.offset)+fling);
+  setTimeout(()=>dragMoved=false,60);
+  startAuto();
+}
+carousel.addEventListener("pointerup",endDrag);
+carousel.addEventListener("pointercancel",endDrag);
+function startAuto(){
+  stopAuto();
+  if(reduced)return;
+  autoTimer=setInterval(()=>{ if(!dragging&&$("#homeView").style.display!=="none") snapTo(Math.round(state.offset)+1); },4600);
+}
+function stopAuto(){ if(autoTimer)clearInterval(autoTimer); }
+startAuto();
+
+/* ===== Navigasi: animasi klik + pindah halaman ===== */
+const navBtns=$$(".nav-btn[data-nav]");
+function popButton(btn){
+  const r=document.createElement("span"); r.className="ripple";
+  const size=btn.clientWidth*2.2;
+  r.style.cssText=`width:${size}px;height:${size}px;left:${(btn.clientWidth-size)/2}px;top:${(btn.clientHeight-size)/2}px`;
+  btn.appendChild(r);
+  r.animate([{transform:"scale(0)",opacity:.7},{transform:"scale(1)",opacity:0}],{duration:560,ease:"ease-out"}).onfinish=()=>r.remove();
+  if(hasGsap&&!reduced){
+    gsap.timeline()
+      .to(btn,{scale:.82,duration:.12,ease:"power2.out"})
+      .to(btn,{scale:1.14,y:-7,duration:.34,ease:"back.out(3.2)"})
+      .to(btn,{scale:1,y:0,duration:.5,ease:"elastic.out(1,.55)"});
+    gsap.fromTo(btn.querySelector("svg"),{rotate:-14,scale:.8},{rotate:0,scale:1,duration:.7,ease:"elastic.out(1,.5)"});
+  }
+}
+function setActiveNav(name){
+  navBtns.forEach(b=>b.classList.toggle("active",b.dataset.nav===name));
+  $("#fiturBtn").classList.toggle("active",name==="Fitur Kelas");
+}
+function showView(home){
+  const homeEl=$("#homeView"), pageEl=$("#pageView");
+  const show=home?homeEl:pageEl, hide=home?pageEl:homeEl;
+  if(hasGsap&&!reduced){
+    gsap.to(hide,{opacity:0,y:16,scale:.98,duration:.22,ease:"power2.in",onComplete:()=>{
+      hide.style.display="none"; show.style.display="block";
+      gsap.fromTo(show,{opacity:0,y:26,scale:.985},{opacity:1,y:0,scale:1,duration:.65,ease:"back.out(1.5)"});
+      if(home)gsap.fromTo(".anim-in",{y:18,opacity:.4},{y:0,opacity:1,duration:.6,stagger:.06,ease:"back.out(1.8)",clearProps:"transform"});
+    }});
+  }else{ hide.style.display="none"; show.style.display="block"; }
+}
+const PAGE_ICON={"Uang Kas":"wallet","Anggota":"users","Statistik":"chart","Jadwal Pelajaran":"calendar",
+  "Pengaturan":"gear","Ranking Kelas":"trophy","Absensi":"check","Pemberitahuan":"bell","Memori Kelas":"image","Beranda":"home"};
+function openPage(name,icon){
+  if(name==="Beranda"){ setActiveNav("Beranda"); showView(true); return; }
+  $("#pageTitle").textContent=name;
+  $("#pageIcon").innerHTML=ICONS[icon||PAGE_ICON[name]||"bell"];
+  setActiveNav(name); showView(false);
+}
+navBtns.forEach(btn=>btn.addEventListener("click",()=>{ popButton(btn); openPage(btn.dataset.nav); }));
+$$(".mini").forEach(c=>c.addEventListener("click",()=>{
+  if(hasGsap&&!reduced)gsap.fromTo(c,{scale:.96},{scale:1,duration:.6,ease:"elastic.out(1,.55)"});
+  openPage(c.dataset.page);
+}));
+
+/* ===== Sheet Fitur Kelas ===== */
+const FEATURES=[["Pemberitahuan","bell"],["Jadwal","calendar"],["Uang Kas","wallet"],["Absensi","check"],
+  ["Anggota","users"],["Ranking","trophy"],["Memori","image"],["Statistik","chart"]];
+const PAGE_NAME={"Jadwal":"Jadwal Pelajaran","Ranking":"Ranking Kelas","Memori":"Memori Kelas"};
+$("#sheetGrid").innerHTML=FEATURES.map(([n,i])=>
+  `<button class="sheet-item" data-feature="${n}"><span class="icon-badge">${ICONS[i]}</span>${n}</button>`).join("");
+const sheetWrap=$("#sheetWrap"), sheet=$("#sheet");
+function openSheet(){
+  sheetWrap.style.display="block"; setActiveNav("Fitur Kelas");
+  if(hasGsap&&!reduced){
+    gsap.fromTo("#sheetBg",{opacity:0},{opacity:1,duration:.3});
+    gsap.fromTo(sheet,{y:"105%"},{y:"0%",duration:.72,ease:"back.out(1.35)"});
+    gsap.fromTo(".sheet-item",{y:22,opacity:0,scale:.85},{y:0,opacity:1,scale:1,duration:.55,stagger:.045,ease:"back.out(2.4)",delay:.08});
+  }
+}
+function closeSheet(){
+  const done=()=>{ sheetWrap.style.display="none"; };
+  if(hasGsap&&!reduced){
+    gsap.to("#sheetBg",{opacity:0,duration:.25});
+    gsap.to(sheet,{y:"105%",duration:.42,ease:"power3.in",onComplete:done});
+  }else done();
+}
+$("#fiturBtn").addEventListener("click",e=>{ popButton(e.currentTarget); openSheet(); });
+$("#sheetBg").addEventListener("click",closeSheet);
+$$(".sheet-item").forEach(it=>it.addEventListener("click",()=>{
+  closeSheet(); openPage(PAGE_NAME[it.dataset.feature]||it.dataset.feature);
+}));
+
+/* ===== Animasi masuk (GSAP) ===== */
+if(hasGsap&&!reduced){
+  const title=$("#title");
+  title.innerHTML=title.textContent.split(" ").map(w=>`<span class="word">${w}</span>`).join(" ");
+  gsap.timeline({defaults:{ease:"back.out(1.7)"}})
+    .from(".logo",{scale:.4,rotate:-40,opacity:0,duration:.8,ease:"elastic.out(1,.6)"})
+    .from("#title .word",{y:26,opacity:0,rotate:-4,duration:.6,stagger:.09},"-=.55")
+    .from(".anim-in",{y:44,opacity:0,scale:.96,rotateX:7,duration:.85,stagger:.1,clearProps:"transform,opacity"},"-=.35")
+    .from("nav",{y:90,opacity:0,duration:.8,ease:"back.out(1.4)"},"-=.6")
+    .from(".nav-btn",{y:26,scale:.5,opacity:0,duration:.65,stagger:.055,ease:"back.out(2.6)",clearProps:"transform,opacity"},"-=.5");
+}
+/* Tilt liquid glass halus saat kartu disentuh */
+if(!reduced) $$(".top-card,.mini .card").forEach(card=>{
+  card.addEventListener("pointermove",e=>{
+    const r=card.getBoundingClientRect();
+    const px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+    if(hasGsap)gsap.to(card,{rotateY:px*5,rotateX:py*-5,transformPerspective:800,duration:.45,ease:"power2.out"});
+  });
+  card.addEventListener("pointerleave",()=>{ if(hasGsap)gsap.to(card,{rotateX:0,rotateY:0,duration:.7,ease:"elastic.out(1,.6)"}); });
+});
+
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("./sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
