@@ -2048,6 +2048,18 @@ main.wrap{padding-bottom:calc(116px + env(safe-area-inset-bottom,0px))}
 .kh-carousel{perspective:640px;perspective-origin:50% 55%;gap:10px}
 .kh-slide{flex-basis:58%}
 .kh-slide{transform-origin:50% 130%}
+
+/* ===== Navigasi melengkung diperkecil sedikit (permintaan Ray) ===== */
+.bottom-nav{height:calc(94px + env(safe-area-inset-bottom,0px))}
+.kh-nav-row{bottom:calc(env(safe-area-inset-bottom,0px) + 9px);padding:0 18px}
+.kh-nav-btn{width:44px;height:44px;min-width:44px;min-height:44px}
+.kh-nav-btn svg{width:19px;height:19px}
+#orbitOpenBtn.kh-nav-center{width:62px;height:62px;transform:translateY(-15px)}
+#orbitOpenBtn.kh-nav-center:active{transform:translateY(-15px) scale(.94)}
+#orbitOpenBtn.kh-nav-center svg{width:26px;height:26px}
+main.wrap{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+.kca-home{min-height:calc(100dvh - 90px)}
+@media(max-width:380px){.kh-nav-row{padding:0 13px}}
 </style>
 </head>
 <body>
