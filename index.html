@@ -1835,6 +1835,51 @@ main.wrap{padding-top:0}
 .topbar{display:none!important}
 main.wrap{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
 #page-beranda .kca-home{padding-bottom:2px}
+
+/* ===== Teks jangan ada yang keluar kartu ===== */
+html,body{overflow-x:clip}
+.kca-home,.kh-soon{overflow-x:clip}
+.kh-card,.kh-soon-card{overflow:hidden}
+.kh-in{min-width:0}
+.kh-saldo{font-size:clamp(32px,10.5vw,58px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.kh-top-foot{min-width:0}
+.kh-date{min-width:0;overflow:hidden}
+.kh-date span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kh-clock{flex:none}
+.kh-slide h3,.kh-mini h3{overflow-wrap:break-word;min-width:0}
+.kh-slide p{overflow:hidden}
+.kh-mini .kh-big{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.kh-wide .kh-in>span{min-width:0}
+.kh-wide .kh-in>span:nth-child(2){flex:1 1 auto}
+.kh-wide h3,.kh-wide p{white-space:normal;overflow-wrap:break-word}
+.kh-wide .kh-chev{flex:none}
+.kh-soon-card h2,.kh-soon-card p{overflow-wrap:break-word;max-width:100%}
+.kh-title{max-width:calc(100vw - 84px);overflow:hidden;text-overflow:ellipsis}
+
+/* ===== Kartu lentur: teks utuh di dalam, tidak kepotong ===== */
+.kh-top{height:auto;min-height:clamp(172px,23.5vh,202px)}
+.kh-slide{height:auto;min-height:clamp(150px,20.5vh,178px)}
+.kh-mini{height:auto;min-height:clamp(100px,13.5vh,116px)}
+.kh-wide{height:auto;min-height:clamp(84px,11vh,96px)}
+.kh-slide h3{font-size:clamp(17px,5vw,23px)}
+.kh-dots{flex:none}
+.kh-mini .kh-ico{width:34px;height:34px;border-radius:10px}
+.kh-mini h3{font-size:clamp(14px,4vw,18px)}
+.kh-mini .kh-big b{font-size:24px}
+.kh-mini .kh-in{padding:14px 16px;gap:6px}
+.kh-wide .kh-in{padding-bottom:20px}
+
+.kh-slide .kh-in{padding:20px 20px 28px}
+.kh-slide .kh-ico{width:34px;height:34px;border-radius:10px}
+.kh-slide h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kh-slide h3{font-size:clamp(15px,4.4vw,20px)}
+.kh-slide h3{flex:1 1 auto}
+.kh-date{font-size:12.5px}
+.kh-clock b{font-size:clamp(30px,8.5vw,44px)}
+.kh-slide h3{font-size:clamp(14px,4vw,19px)}
+.kh-dots i{width:6px;height:6px}.kh-dots i.on{width:16px}
+.kh-top .kh-in{padding-left:24px;padding-right:24px}
+.kh-date{font-size:12px}
 </style>
 </head>
 <body>
