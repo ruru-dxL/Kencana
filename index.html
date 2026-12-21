@@ -1880,6 +1880,37 @@ html,body{overflow-x:clip}
 .kh-dots i{width:6px;height:6px}.kh-dots i.on{width:16px}
 .kh-top .kh-in{padding-left:24px;padding-right:24px}
 .kh-date{font-size:12px}
+
+/* ===== Navigasi bawah lebih mirip gambar acuan ===== */
+.bottom-nav{height:calc(132px + env(safe-area-inset-bottom,0px))}
+.kh-nav-shape{filter:drop-shadow(0 -6px 16px rgba(10,12,16,.22))}
+.kh-nav-row{bottom:calc(env(safe-area-inset-bottom,0px) + 16px);align-items:center;justify-content:space-between;padding:0 14px}
+.kh-nav-btn{width:clamp(40px,12vw,48px);height:clamp(40px,12vw,48px);border:1px solid #e6e9ee;box-shadow:0 4px 10px rgba(30,36,46,.10)}
+.kh-nav-btn svg{width:22px;height:22px;stroke-width:1.6}
+.kh-nav-btn.on{background:#eef0f3;border-color:#d8dde5}
+.kh-nav-btn.on svg{stroke:#23282f}
+#orbitOpenBtn.kh-nav-center{width:clamp(78px,23vw,94px);height:clamp(78px,23vw,94px);transform:translateY(-24px);
+  border:1px solid #e6e9ee;box-shadow:0 8px 20px rgba(30,36,46,.16),inset 0 0 0 5px #fff,inset 0 0 0 6.5px #e3e7ed}
+#orbitOpenBtn.kh-nav-center:active{transform:translateY(-24px) scale(.94)}
+#orbitOpenBtn.kh-nav-center svg{width:38px;height:38px;stroke-width:1.45}
+main.wrap{padding-bottom:calc(146px + env(safe-area-inset-bottom,0px))}
+
+.kh-nav-row{bottom:calc(env(safe-area-inset-bottom,0px) + 20px)}
+.kh-nav-btn{border-color:#dde2ea;box-shadow:0 5px 12px rgba(30,36,46,.16)}
+#orbitOpenBtn.kh-nav-center{width:clamp(74px,21.5vw,88px);height:clamp(74px,21.5vw,88px);transform:translateY(-20px)}
+#orbitOpenBtn.kh-nav-center:active{transform:translateY(-20px) scale(.94)}
+#orbitOpenBtn.kh-nav-center svg{width:34px;height:34px}
+
+.bottom-nav{height:calc(118px + env(safe-area-inset-bottom,0px))}
+.kh-nav-row{bottom:calc(env(safe-area-inset-bottom,0px) + 18px);padding:0 16px}
+.kh-nav-btn{width:clamp(38px,10.5vw,44px);height:clamp(38px,10.5vw,44px);background:#fbfcfd;border-color:#d3d9e2;box-shadow:0 6px 14px rgba(30,36,46,.20)}
+.kh-nav-btn svg{width:20px;height:20px}
+#orbitOpenBtn.kh-nav-center{width:clamp(70px,19.5vw,82px);height:clamp(70px,19.5vw,82px);transform:translateY(-18px);background:#fbfcfd;border-color:#d3d9e2;box-shadow:0 9px 22px rgba(30,36,46,.22),inset 0 0 0 5px #fff,inset 0 0 0 6.5px #dde2ea}
+#orbitOpenBtn.kh-nav-center:active{transform:translateY(-18px) scale(.94)}
+#orbitOpenBtn.kh-nav-center svg{width:32px;height:32px}
+main.wrap{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+#orbitOpenBtn.kh-nav-center{transform:translateY(-13px)}
+#orbitOpenBtn.kh-nav-center:active{transform:translateY(-13px) scale(.94)}
 </style>
 </head>
 <body>
@@ -2655,7 +2686,7 @@ html,body{overflow-x:clip}
 
   <nav class="bottom-nav" aria-label="Navigasi utama">
     <div class="bottom-nav-inner">
-      <svg class="kh-nav-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 52 Q16 38 34 40 Q40 40 44 26 Q47 14 50 14 Q53 14 56 26 Q60 40 66 40 Q84 38 100 52 L100 100 L0 100 Z"/></svg>
+      <svg class="kh-nav-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 54 Q15 40 33 41 Q43 42 46 28 Q48.5 17 50 17 Q51.5 17 54 28 Q57 42 67 41 Q85 40 100 54 L100 100 L0 100 Z"/></svg>
       <div class="kh-nav-row">
       <button type="button" class="kh-nav-btn" data-open-page="beranda" aria-label="Beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9.5h12V10"/></svg></button><button type="button" class="kh-nav-btn" data-open-page="kas" aria-label="Uang Kas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16.5 15h.01"/></svg></button><button type="button" class="kh-nav-btn" data-open-page="anggota" aria-label="Anggota"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19.5c.7-3 2.8-4.5 5.5-4.5s4.8 1.5 5.5 4.5"/><circle cx="17" cy="10" r="2.6"/><path d="M16.5 15.2c2 .3 3.4 1.7 4 4.3"/></svg></button>
       <button type="button" class="kh-nav-btn kh-nav-center" id="orbitOpenBtn" aria-label="Fitur Kelas, segera hadir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></button>
