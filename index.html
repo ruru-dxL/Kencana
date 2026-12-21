@@ -1828,6 +1828,13 @@ main.wrap{padding-top:0}
 .kh-wide p{font-size:11px}
 .kh-wide .kh-chev{font-size:16px}
 
+
+/* ===== Bersih total: fitur lama hilang, jangan nabrak desain baru ===== */
+#page-beranda>*:not(.kca-home){display:none!important}
+.orbit-overlay,.assistant-fab,.assistant-panel,.tut,.mem-lightbox,.mem-comment-sheet,.receipt-lightbox,.notif-card{display:none!important}
+.topbar{display:none!important}
+main.wrap{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+#page-beranda .kca-home{padding-bottom:2px}
 </style>
 </head>
 <body>
@@ -2606,7 +2613,7 @@ main.wrap{padding-top:0}
       <svg class="kh-nav-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 52 Q16 38 34 40 Q40 40 44 26 Q47 14 50 14 Q53 14 56 26 Q60 40 66 40 Q84 38 100 52 L100 100 L0 100 Z"/></svg>
       <div class="kh-nav-row">
       <button type="button" class="kh-nav-btn" data-open-page="beranda" aria-label="Beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9.5h12V10"/></svg></button><button type="button" class="kh-nav-btn" data-open-page="kas" aria-label="Uang Kas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16.5 15h.01"/></svg></button><button type="button" class="kh-nav-btn" data-open-page="anggota" aria-label="Anggota"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19.5c.7-3 2.8-4.5 5.5-4.5s4.8 1.5 5.5 4.5"/><circle cx="17" cy="10" r="2.6"/><path d="M16.5 15.2c2 .3 3.4 1.7 4 4.3"/></svg></button>
-      <button type="button" class="kh-nav-btn kh-nav-center" id="orbitOpenBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Buka semua menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></button>
+      <button type="button" class="kh-nav-btn kh-nav-center" id="orbitOpenBtn" aria-label="Fitur Kelas, segera hadir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></button>
       <button type="button" class="kh-nav-btn" data-open-page="statistik" aria-label="Statistik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M10 20V6M15 20v-10M20 20v-4"/></svg></button><button type="button" class="kh-nav-btn" data-open-page="kalender" aria-label="Kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button type="button" class="kh-nav-btn" data-open-page="pengaturan" aria-label="Pengaturan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/><circle cx="12" cy="12" r="7.2" stroke-dasharray="3.4 2.2"/></svg></button>
       <button type="button" id="navCurrentBtn" aria-hidden="true" tabindex="-1">Beranda</button>
       </div>
@@ -3466,7 +3473,7 @@ let orbitMenus=[],orbitRot=0,orbitVel=0,orbitOpen=false,orbitRAF=null,orbitLast=
 let orbitDrag=null,orbitSuppressClick=false,orbitSelecting=false;
 const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
 function menusForRole(){return isAdmin()?MENUS_ADMIN:MENUS_SISWA;}
-function buildOrbit(){
+function buildOrbit(){return; /* orbit dihapus */
   orbitMenus=menusForRole();
   const ring=$("#orbitRing");ring.innerHTML="";
   const stage=$("#orbitStage");
@@ -3503,7 +3510,7 @@ function orbitLoop(now){
   }
   orbitRAF=requestAnimationFrame(orbitLoop);
 }
-function openOrbit(){
+function openOrbit(){return; /* orbit dihapus */
   if(orbitOpen)return;
   orbitOpen=true;orbitVel=5;orbitLast=0;
   $("#orbitOverlay").classList.remove("picking");$$(".orbit-bubble.picked").forEach(b=>b.classList.remove("picked"));
@@ -3519,8 +3526,8 @@ function closeOrbit(){
   $("#orbitOpenBtn").setAttribute("aria-expanded","false");
   cancelAnimationFrame(orbitRAF);
 }
-$("#orbitOpenBtn").addEventListener("click",()=>orbitOpen?closeOrbit():openOrbit());
-$("#navCurrentBtn").addEventListener("click",openOrbit);
+$("#orbitOpenBtn").addEventListener("click",()=>showPage("fitur"));
+$("#navCurrentBtn").addEventListener("click",()=>showPage("fitur"));
 $$("[data-stu-tab]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.stuTab)));
 $("#orbitCenterBtn").addEventListener("click",closeOrbit);
 $("#orbitOverlay").addEventListener("click",e=>{if(e.target===e.currentTarget)closeOrbit();});
