@@ -2023,6 +2023,31 @@ main.wrap{padding-bottom:calc(116px + env(safe-area-inset-bottom,0px))}
 .kh-slide{flex-basis:64%}.kh-carousel{gap:12px}.kh-slide .kh-in{padding:22px 18px 34px}.kh-slide .kh-ico{width:28px;height:28px}
 .kh-slide h3{font-size:12.5px}.kh-slide .kh-row{gap:7px}.kh-dots{gap:4px}.kh-dots i{width:5px;height:5px}.kh-dots i.on{width:12px}
 
+
+/* ===== Kartu 3D timbul beneran, bukan bercahaya putih (permintaan Ray) ===== */
+/* Glow putih dihapus: tidak ada drop-shadow putih, tidak ada garis tepi putih. */
+.kh-card,.kh-soon-card{
+  filter:drop-shadow(0 5px 0 rgba(116,124,137,.92))
+         drop-shadow(0 9px 9px rgba(5,7,10,.52))
+         drop-shadow(0 22px 26px rgba(5,7,10,.44));
+}
+/* Permukaan kartu: putih ke abu sangat muda, tepi gelap tipis seperti kartu fisik */
+.kh-shape path,.kh-shape rect{fill:#f3f4f6;stroke:rgba(35,40,47,.22);stroke-width:.55}
+/* Volume permukaan: terang tipis hanya di tepi atas, gelap lembut di tepi bawah */
+.kh-card .kh-in::before,.kh-soon-card .kh-in::before{content:"";position:absolute;inset:0;border-radius:26px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 16%,rgba(35,40,47,0) 74%,rgba(35,40,47,.17) 100%)}
+
+/* ===== Infinite card melengkung seperti busur (permintaan Ray) ===== */
+/* Permukaan kartu cembung: gelap di tepi kiri-kanan, terang di punggung tengah */
+.kh-slide .kh-in::after{content:"";position:absolute;inset:1px;pointer-events:none;z-index:2;
+  border-radius:46% 46% 46% 46%/14% 14% 20% 20%;
+  background:linear-gradient(90deg,
+    rgba(28,33,40,.34) 0%,rgba(28,33,40,.16) 12%,
+    rgba(255,255,255,.38) 34%,rgba(255,255,255,.10) 50%,
+    rgba(28,33,40,.05) 68%,rgba(28,33,40,.20) 88%,rgba(28,33,40,.38) 100%)}
+.kh-carousel{perspective:640px;perspective-origin:50% 55%;gap:10px}
+.kh-slide{flex-basis:58%}
+.kh-slide{transform-origin:50% 130%}
 </style>
 </head>
 <body>
@@ -9484,7 +9509,7 @@ function paint(){
     var d=(center-mid)/step;
     if(d>2.2)d=2.2;if(d<-2.2)d=-2.2;
     var a=Math.abs(d);
-    el.style.transform="translateY("+(a*a*20)+"px) rotateZ("+(d*5)+"deg) rotateY("+(-d*36)+"deg) scale("+(1-a*0.10)+")";
+    el.style.transform="translateY("+(a*a*26)+"px) rotateZ("+(d*7)+"deg) rotateY("+(-d*46)+"deg) scale("+(1-a*0.12)+")";
     el.style.opacity=String(1-a*0.16);
     el.style.zIndex=String(10-Math.round(a*3));
   });
