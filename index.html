@@ -2005,6 +2005,24 @@ main.wrap{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 main.wrap{padding-bottom:calc(116px + env(safe-area-inset-bottom,0px))}
 .kca-home{min-height:calc(100dvh - 108px)}
 @media(max-width:380px){.kh-nav-row{padding:0 16px}.kh-nav-btn{width:40px;height:40px}#orbitOpenBtn.kh-nav-center{width:70px;height:70px}}
+/* ===== Kartu timbul + infinite card kipas (permintaan Ray) ===== */
+.kh-card{filter:drop-shadow(0 2px 2px rgba(255,255,255,.35)) drop-shadow(0 10px 14px rgba(8,10,14,.42)) drop-shadow(0 26px 34px rgba(8,10,14,.38))}
+.kh-shape path,.kh-shape rect{stroke:rgba(255,255,255,.9);stroke-width:.7}
+.kh-card .kh-in::before{content:"";position:absolute;inset:0;border-radius:28px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0) 34%),linear-gradient(0deg,rgba(35,40,47,.10),rgba(35,40,47,0) 30%)}
+.kh-soon-card{filter:drop-shadow(0 2px 2px rgba(255,255,255,.35)) drop-shadow(0 12px 16px rgba(8,10,14,.42)) drop-shadow(0 28px 36px rgba(8,10,14,.38))}
+.kh-carousel{perspective:900px;perspective-origin:50% 60%;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.kh-peek{display:none!important}
+.kh-slide{transform-origin:50% 115%;will-change:transform;backface-visibility:hidden}
+@media(prefers-reduced-motion:reduce){.kh-slide{transform:none!important}}
+.kh-slide .kh-in{padding:22px 22px 34px}
+.kh-slide h3{font-size:14px}
+.kh-top .kh-in{padding:20px 28px 26px}
+.kh-date{font-size:11px}
+.kh-clock b{font-size:30px}
+.kh-slide{flex-basis:64%}.kh-carousel{gap:12px}.kh-slide .kh-in{padding:22px 18px 34px}.kh-slide .kh-ico{width:28px;height:28px}
+.kh-slide h3{font-size:12.5px}.kh-slide .kh-row{gap:7px}.kh-dots{gap:4px}.kh-dots i{width:5px;height:5px}.kh-dots i.on{width:12px}
+
 </style>
 </head>
 <body>
@@ -9423,9 +9441,74 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 })();
 </script>
 <script>
-(function(){var c=document.getElementById("khCarousel");if(!c)return;
-function center(){var f=c.querySelector(".kh-slide");if(f)c.scrollLeft=f.offsetLeft-(c.clientWidth-f.offsetWidth)/2;}
-center();window.addEventListener("resize",center);})();
+/* Infinite card kipas: geser kanan-kiri tanpa ujung, melengkung busur */
+(function(){
+var c=document.getElementById("khCarousel");if(!c)return;
+var originals=[].slice.call(c.querySelectorAll(".kh-slide"));
+if(originals.length<2)return;
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function cloneSet(){
+  return originals.map(function(el){
+    var cl=el.cloneNode(true);
+    cl.setAttribute("aria-hidden","true");cl.tabIndex=-1;
+    [].forEach.call(cl.querySelectorAll("[id]"),function(n){n.removeAttribute("id");});
+    return cl;
+  });
+}
+var before=cloneSet(),after=cloneSet();
+before.reverse().forEach(function(cl){c.insertBefore(cl,c.firstChild);});
+after.forEach(function(cl){c.appendChild(cl);});
+/* Samakan teks kloningan dengan aslinya (mis. pemberitahuan terbaru) */
+function syncText(){
+  var sets=[before.slice().reverse(),after];
+  sets.forEach(function(set){
+    set.forEach(function(cl,i){
+      var srcP=originals[i].querySelector("p"),clP=cl.querySelector("p");
+      if(srcP&&clP&&clP.textContent!==srcP.textContent)clP.textContent=srcP.textContent;
+    });
+  });
+}
+syncText();setInterval(syncText,2000);
+var slides=[].slice.call(c.querySelectorAll(".kh-slide"));
+var step=0,setW=0,base=0;
+function measure(){
+  var f=originals[0];
+  step=slides.length>1?(slides[1].offsetLeft-slides[0].offsetLeft):f.offsetWidth+14;setW=step*originals.length;
+  base=f.offsetLeft-(c.clientWidth-f.offsetWidth)/2;
+}
+function paint(){
+  if(reduced)return;
+  var mid=c.scrollLeft+c.clientWidth/2;
+  slides.forEach(function(el){
+    var center=el.offsetLeft+el.offsetWidth/2;
+    var d=(center-mid)/step;
+    if(d>2.2)d=2.2;if(d<-2.2)d=-2.2;
+    var a=Math.abs(d);
+    el.style.transform="translateY("+(a*a*20)+"px) rotateZ("+(d*5)+"deg) rotateY("+(-d*36)+"deg) scale("+(1-a*0.10)+")";
+    el.style.opacity=String(1-a*0.16);
+    el.style.zIndex=String(10-Math.round(a*3));
+  });
+}
+var ticking=false;
+function onScroll(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(function(){
+    ticking=false;
+    if(c.scrollLeft<base-step*0.5)c.scrollLeft+=setW;
+    else if(c.scrollLeft>base+step*(originals.length-0.5))c.scrollLeft-=setW;
+    paint();
+  });
+}
+function init(){measure();c.scrollLeft=base;paint();}
+var started=false;
+function tryInit(){if(started||!c.clientWidth||c.offsetParent===null)return;started=true;init();}
+tryInit();
+if(window.IntersectionObserver)new IntersectionObserver(function(es){if(es[0].isIntersecting)tryInit();}).observe(c);
+var iv=setInterval(function(){tryInit();if(started)clearInterval(iv);},400);
+setTimeout(function(){clearInterval(iv);},20000);
+window.addEventListener("resize",function(){var idx=Math.round((c.scrollLeft-base)/step);measure();c.scrollLeft=base+idx*step;paint();});
+c.addEventListener("scroll",onScroll,{passive:true});
+})();
 </script>
 </body>
 </html>
