@@ -2098,6 +2098,28 @@ main.wrap{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
 .kh-date{font-size:10.5px;gap:5px}
 .kh-date svg{width:15px;height:15px;flex:none}
 @media(max-width:380px){.kh-top .kh-in{padding-left:40px}}
+
+/* ===== Jam LED digital 3D kayak foto Ray ===== */
+.kh-led{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.kh-led-panel{display:flex;align-items:center;gap:3px;background:linear-gradient(180deg,#2b323c,#1c2129);
+  border-radius:11px;padding:7px 9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -6px 10px rgba(0,0,0,.45),0 5px 10px rgba(20,24,30,.35)}
+.kh-digit{position:relative;flex:none;width:13px;height:24px}
+.kh-digit i{position:absolute;display:block;background:rgba(255,255,255,.09);border-radius:2px}
+.kh-digit i.on{background:#fff;box-shadow:0 0 5px rgba(255,255,255,.95),0 0 11px rgba(210,230,255,.75)}
+.kh-digit .sa{left:1.5px;right:1.5px;top:0;height:3.4px;clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%)}
+.kh-digit .sg{left:1.5px;right:1.5px;top:10.3px;height:3.4px;clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%)}
+.kh-digit .sd{left:1.5px;right:1.5px;bottom:0;height:3.4px;clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%)}
+.kh-digit .sf{left:0;top:1.5px;width:3.4px;height:9.5px;clip-path:polygon(50% 0,100% 12%,100% 88%,50% 100%,0 88%,0 12%)}
+.kh-digit .sb{right:0;top:1.5px;width:3.4px;height:9.5px;clip-path:polygon(50% 0,100% 12%,100% 88%,50% 100%,0 88%,0 12%)}
+.kh-digit .se{left:0;bottom:1.5px;width:3.4px;height:9.5px;clip-path:polygon(50% 0,100% 12%,100% 88%,50% 100%,0 88%,0 12%)}
+.kh-digit .sc{right:0;bottom:1.5px;width:3.4px;height:9.5px;clip-path:polygon(50% 0,100% 12%,100% 88%,50% 100%,0 88%,0 12%)}
+.kh-colon{flex:none;width:7px;height:24px;position:relative}
+.kh-colon i{position:absolute;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;
+  background:#fff;box-shadow:0 0 5px rgba(255,255,255,.95),0 0 10px rgba(210,230,255,.8);transition:opacity .18s}
+.kh-colon i:first-child{top:6px}.kh-colon i:last-child{bottom:6px}
+.kh-colon.off i{opacity:.14;box-shadow:none}
+.kh-led small{font-size:10px;font-weight:700;color:#8a929e;letter-spacing:.08em}
+@media(prefers-reduced-motion:reduce){.kh-colon i{transition:none}}
 </style>
 </head>
 <body>
@@ -2216,7 +2238,7 @@ main.wrap{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
               <div class="kh-saldo" id="kcaTopSaldo">—</div>
               <div class="kh-top-foot">
                 <span class="kh-date"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="kcaTopDate">—</span></span>
-                <span class="kh-clock"><b id="kcaTopClock">--.--</b><small>WIB</small></span>
+                <span class="kh-clock kh-led" id="kcaTopClock" role="timer" aria-label="Jam"><span class="kh-led-panel" aria-hidden="true"><span class="kh-digit"><i class="sa"></i><i class="sb"></i><i class="sc"></i><i class="sd"></i><i class="se"></i><i class="sf"></i><i class="sg"></i></span><span class="kh-digit"><i class="sa"></i><i class="sb"></i><i class="sc"></i><i class="sd"></i><i class="se"></i><i class="sf"></i><i class="sg"></i></span><span class="kh-colon" id="kcaLedColon"><i></i><i></i></span><span class="kh-digit"><i class="sa"></i><i class="sb"></i><i class="sc"></i><i class="sd"></i><i class="se"></i><i class="sf"></i><i class="sg"></i></span><span class="kh-digit"><i class="sa"></i><i class="sb"></i><i class="sc"></i><i class="sd"></i><i class="se"></i><i class="sf"></i><i class="sg"></i></span></span><small>WIB</small></span>
               </div>
             </div>
           </div>
@@ -9503,13 +9525,32 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 })();
 </script>
 <script>
-/* Jam + kalender kartu atas Beranda (WIB, update tiap detik) */
+/* Jam LED 3D + kalender kartu atas Beranda (WIB, titik dua berkedip tiap detik) */
 (function(){
   var clockEl=document.getElementById("kcaTopClock"),dateEl=document.getElementById("kcaTopDate");
   if(!clockEl||!dateEl)return;
+  var digits=clockEl.querySelectorAll(".kh-digit"),colon=document.getElementById("kcaLedColon");
+  var SEG={0:"abcdef",1:"bc",2:"abged",3:"abgcd",4:"fgbc",5:"afgcd",6:"afgedc",7:"abc",8:"abcdefg",9:"abfgcd"};
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function tick(){
     var now=new Date();
-    clockEl.textContent=now.toLocaleTimeString("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",hour12:false}).replace(/:/g,".");
+    var parts=new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).formatToParts(now);
+    var h="00",m="00",sec=0;
+    parts.forEach(function(p){
+      if(p.type==="hour")h=p.value;else if(p.type==="minute")m=p.value;else if(p.type==="second")sec=parseInt(p.value,10);
+    });
+    if(h==="24")h="00";
+    var str=h+m;
+    for(var i=0;i<4;i++){
+      var on=SEG[str[i]]||"",segs=digits[i].children;
+      for(var j=0;j<segs.length;j++){
+        var name=segs[j].className.charAt(1);
+        var want=on.indexOf(name)>=0;
+        if(segs[j].classList.contains("on")!==want)segs[j].classList.toggle("on",want);
+      }
+    }
+    if(colon)colon.classList.toggle("off",!reduced&&sec%2===1);
+    clockEl.setAttribute("aria-label","Jam "+h+"."+m+" WIB");
     dateEl.textContent=now.toLocaleDateString("id-ID",{timeZone:"Asia/Jakarta",weekday:"long",day:"numeric",month:"long",year:"numeric"});
   }
   tick(); setInterval(tick,1000);
